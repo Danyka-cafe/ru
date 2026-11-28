@@ -156,7 +156,7 @@ html {
 }
 }
 body {
-	background-color: var(--primary-white);
+	background-color: var(--primary-grey);
 	color: var(--primary-dbrown);
 }
 body, input, select, textarea {
@@ -823,7 +823,7 @@ button.small, .button.small {
 	width: 100%;
 }
 .image.half img {
-	width: 50%
+	width: 50%;
 }
  @media screen and (max-width: 768px) {
 .image.shift_right {

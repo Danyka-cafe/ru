@@ -5,13 +5,13 @@
 }
 
 :root {
-  --gap: 12px;
+  --gap: 20px;
   --items-visible: 1.15;
 }
 
 @media (min-width: 768px) {
   :root {
-    --gap: 16px;
+    --gap: 12px;
     --items-visible: 4.15;
   }
 }
@@ -52,6 +52,8 @@
   width: calc((100cqw - (var(--gap) * (var(--items-visible) - 1))) / var(--items-visible));
   flex-shrink: 0;
   border-radius: 2rem;
+  box-shadow: 10px 10px 0 0 rgba(70, 30, 25, 0);
+  margin-bottom: 10px;
   overflow: hidden;
   user-select: none;
   -webkit-user-drag: none;
@@ -78,7 +80,7 @@ ul.gallery-btn-c {
 ul.gallery-btn-c li img {
   position: relative;
   border: none;
-  width: 4rem;
+  width: 5rem;
 }
 .gallery-btn {
   background-color: transparent;
@@ -132,7 +134,7 @@ ul.gallery-btn-c li img {
   cursor: pointer;
 }
 ul.gallery-btn-c li img {
-  width: 3rem;
+  width: 4rem;
 }
 .gallery-btn:hover {
   transform: scale(1);
