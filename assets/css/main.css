@@ -1775,13 +1775,13 @@ body.is-preload .banner.onload-image-fade-in .image img {
 	object-position: right;
 }
 .banner .image {
-	background-color: var(--primary-aubergine);
+	background-color: var(--primary-dbrown);
 }
 .banner.invert .image {
-	background-color: var(--primary-aubergine);
+	background-color: var(--primary-dbrown);
 }
 .banner.invert .image video {
-	background-color: var(--primary-aubergine);
+	background-color: var(--primary-dbrown);
 }
 /* Wrapper (style1) */
 
@@ -2044,9 +2044,6 @@ body.is-preload .banner.onload-image-fade-in .image img {
 }
 #wrapper > .color_grey_100 {
 	background-color: var(--primary-grey-100);
-}
-#wrapper > .color_aubergine {
-	background-color: var(--primary-aubergine);
 }
 #wrapper > .color_dbrown {
 	background-color: var(--primary-dbrown);
