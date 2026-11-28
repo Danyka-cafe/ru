@@ -475,7 +475,7 @@ a:active, a:visited:active {
 	height: 2px;
 	bottom: 0;
 	left: 0;
-	background-color: var(--primary-aubergine);
+	background-color: var(--primary-dbrown);
 	transform-origin: bottom left;
 	transition: transform 0.25s ease-out;
 }
@@ -496,7 +496,7 @@ a:active, a:visited:active {
 	height: 2px;
 	bottom: 0;
 	left: 0;
-	background-color: var(--primary-aubergine);
+	background-color: var(--primary-dbrown);
 	transform-origin: bottom left;
 	transition: transform 0.25s ease-out;
 }
