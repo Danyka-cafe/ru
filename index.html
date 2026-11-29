@@ -110,10 +110,10 @@
 	animation-delay: 0s;
 }
 .image-stack img:nth-child(2) {
-	animation-delay: 0.3s;
+	animation-delay: 0.5s;
 }
 .image-stack img:nth-child(3) {
-	animation-delay: 0.6s;
+	animation-delay: 1s;
 }
  @keyframes showFrame {
  0% {
@@ -802,20 +802,17 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 const offer = document.querySelector('.offer');
-const hideThreshold = 500; // Скрывать за 500px до низа страницы
+const hideThreshold = 500;
 
 function updateOffer() {
   const scrollY = window.scrollY;
   const docHeight = document.documentElement.scrollHeight;
   const winHeight = window.innerHeight;
 
-  // Сколько пикселей осталось прокрутить до самого низа
   const distanceToBottom = docHeight - (scrollY + winHeight);
 
-  // Поворот
   const rotation = scrollY * 0.3;
 
-  // Скрытие ближе 500px к нижнему краю
   if (distanceToBottom <= hideThreshold) {
     offer.style.opacity = '0';
     offer.style.pointerEvents = 'none';
@@ -828,8 +825,8 @@ function updateOffer() {
 }
 
 window.addEventListener('scroll', updateOffer, { passive: true });
-window.addEventListener('resize', updateOffer); // Пересчёт при изменении размера окна
-updateOffer(); // Проверка сразу при загрузке страницы
+window.addEventListener('resize', updateOffer); 
+updateOffer(); 
 </script>
 </body>
 </html>
