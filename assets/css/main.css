@@ -2060,6 +2060,9 @@ body.is-preload .banner.onload-image-fade-in .image img {
 #wrapper > .color_dred {
 	background-color: var(--primary-dred);
 }
+#wrapper > .color_dorange {
+	background-color: var(--primary-dorange);
+}
 #wrapper > .color_drose {
 	background-color: var(--primary-drose);
 }
