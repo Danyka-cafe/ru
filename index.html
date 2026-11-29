@@ -61,7 +61,7 @@
 	opacity: 1;
 }
 .illu_mandog {
-	width: 40rem;
+	width: 45rem;
 }
 @media (max-width: 768px) {
 .video-mobile, .img-mobile {
@@ -108,6 +108,14 @@
 </style>
 </head><body class="is-preload">
 <div id="wrapper"> 
+
+  <!-- OFFER -->
+  
+  <section id="offer" class="wrapper style1">
+    <div class="inner">
+       <div class="offer_box"><div class="offer"><a href="https://danyka-cafe.github.io/ru/"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div></div>
+    </div>
+  </section>
   
   <!-- MENU TOP MOB -->
   
@@ -167,7 +175,7 @@
       <div style="position:absolute; width:100%; top:50%; left:50%; transform: translate(-50%,-50%);">
         <div class="row">
           <div class="col-12 col-12-small">
-            <h3 class="md_d t_color_sun">Кафе-бистро</h3>
+            <h3 class="md_d t_color_sun">Кафе&#8211;бистро</h3>
             <hr class="block1">
             <h1 class="special bd_d t_color_sun">Аромат и сочный вкус<br>
               в каждом кусочке!</h1>
@@ -250,7 +258,46 @@
         <div class="col-6 col-12-small">
           <h1 class="bd_d t_color_dr">Шаверма</h1>
           <hr class="mini">
-          <div class="image fit"><img src="imgs/icons/line_sq_romb.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <div class="image fit"><img src="imgs/danyka_menu_shawarma.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="block">
+        </div>
+        <div class="col-6 col-12-small">
+          <h1 class="bd_d t_color_do">Фалафель</h1>
+          <hr class="mini">
+          <div class="image fit"><img src="imgs/danyka_menu_falafel.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="block">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-12-small">
+          <hr class="block1">
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- LUNCH -->
+  
+  <section id="lunch" class="wrapper style1 invert align-center">
+    <div class="inner">
+      <div class="row">
+        <div class="col-12 col-12-small">
+          <hr class="block_start">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-12-small">
+          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/d_icon_img_cut.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="mini">
+          <h2 class="md_d">Комплексный обед</h2>
+          <hr class="block">
+        </div>
+      </div>
+    </div>
+    <div class="inner">
+      <div class="row">
+        <div class="col-6 col-12-small">
+          <h1 class="bd_d t_color_dr">Шаверма</h1>
           <hr class="mini">
           <div class="image fit"><img src="imgs/danyka_menu_shawarma.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="block">
@@ -258,22 +305,7 @@
         <div class="col-6 col-12-small">
           <h1 class="bd_d t_color_do">Фалафель</h1>
           <hr class="mini">
-          <div class="image fit"><img src="imgs/icons/line_sq_round.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="mini">
           <div class="image fit"><img src="imgs/danyka_menu_falafel.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="block">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-6 col-12-small">
-          <div class="image fit"><img src="imgs/icons/line_sq_romb.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-        </div>
-        <div class="col-6 col-12-small">
-          <h1 class="bd_d t_color_dr">Шаверма</h1>
-          <hr class="mini">
-          <div class="image fit"><img src="imgs/icons/line_sq_romb.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="mini">
-          <div class="image fit"><img src="imgs/danyka_menu_shawarma.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="block">
         </div>
       </div>
@@ -732,6 +764,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateSlider();
 });
+</script>
+<script>
+const offer = document.querySelector('.offer');
+const hideThreshold = 500; // Скрывать за 500px до низа страницы
+
+function updateOffer() {
+  const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight;
+  const winHeight = window.innerHeight;
+
+  // Сколько пикселей осталось прокрутить до самого низа
+  const distanceToBottom = docHeight - (scrollY + winHeight);
+
+  // Поворот
+  const rotation = scrollY * 0.3;
+
+  // Скрытие ближе 500px к нижнему краю
+  if (distanceToBottom <= hideThreshold) {
+    offer.style.opacity = '0';
+    offer.style.pointerEvents = 'none';
+  } else {
+    offer.style.opacity = '1';
+    offer.style.pointerEvents = 'auto';
+  }
+
+  offer.style.transform = `rotate(${rotation}deg)`;
+}
+
+window.addEventListener('scroll', updateOffer, { passive: true });
+window.addEventListener('resize', updateOffer); // Пересчёт при изменении размера окна
+updateOffer(); // Проверка сразу при загрузке страницы
 </script>
 </body>
 </html>
