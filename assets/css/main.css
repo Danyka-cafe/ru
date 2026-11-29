@@ -786,7 +786,7 @@ button.small, .button.small {
 	display: block;
 }
 .rounded img, .rounded video {
-	border-radius: 4rem;
+	border-radius: 2rem;
 }
 .image video {
 	display: block;
@@ -839,7 +839,7 @@ button.small, .button.small {
 	width: 100%
 }
 .rounded img, .rounded video {
-	border-radius: 3.5rem;
+	border-radius: 2rem;
 }
 }
 /* List */
