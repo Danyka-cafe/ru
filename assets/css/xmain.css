@@ -106,6 +106,24 @@ ul.bottommenu_hor li {
 ul.goup li {
 	padding: 0.25rem 0.5rem 1rem 0;
 }
+.offer_box {
+	position: relative;
+	width: 100%;
+}
+.offer {
+	position: fixed;
+	display: block;
+	width: 7rem;
+	right: 1rem;
+	bottom: 2rem;
+	z-index: 10;
+	will-change: transform;
+}
+.offer img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 .offdesk, .offdesk_all {
 	display: none;
 }

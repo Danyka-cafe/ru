@@ -146,10 +146,10 @@
 }
 .row {
 	margin-top: 0;
-	margin-left: -2rem;
+	margin-left: -6rem;
 }
 .row > * {
-	padding: 2rem 0 0 2rem;
+	padding: 2rem 0 0 6rem;
 }
 .row.gtr-uniform {
 	margin-top: -2rem;
@@ -330,10 +330,10 @@
 }
 .row {
 	margin-top: 0;
-	margin-left: -2rem;
+	margin-left: -6rem;
 }
 .row > * {
-	padding: 2rem 0 0 2rem;
+	padding: 2rem 0 0 6rem;
 }
 .row.gtr-uniform {
 	margin-top: -2rem;
@@ -515,10 +515,10 @@
 }
 .row {
 	margin-top: 0;
-	margin-left: -1.5rem;
+	margin-left: -5rem;
 }
 .row > * {
-	padding: 1.5rem 0 0 1.5rem;
+	padding: 1.5rem 0 0 5rem;
 }
 .row.gtr-uniform {
 	margin-top: -1.5rem;
@@ -700,10 +700,10 @@
 }
 .row {
 	margin-top: 0;
-	margin-left: -1.5rem;
+	margin-left: -4rem;
 }
 .row > * {
-	padding: 1.5rem 0 0 1.5rem;
+	padding: 1.5rem 0 0 4rem;
 }
 .row.gtr-uniform {
 	margin-top: -1.5rem;
