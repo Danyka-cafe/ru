@@ -74,9 +74,9 @@
 	will-change: transform;
 }
 .offer img {
-    display: block;
-    width: 100%;
-    height: auto;
+	display: block;
+	width: 100%;
+	height: auto;
 }
 .illu_mandog {
 	width: 45rem;
@@ -126,12 +126,14 @@
 </style>
 </head><body class="is-preload">
 <div id="wrapper"> 
-
+  
   <!-- OFFER -->
   
   <section id="offer" class="wrapper style1">
     <div class="inner">
-       <div class="offer_box"><div class="offer"><a href="https://danyka-cafe.github.io/ru/"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div></div>
+      <div class="offer_box">
+        <div class="offer"><a href="https://danyka-cafe.github.io/ru/"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div>
+      </div>
     </div>
   </section>
   
@@ -419,10 +421,12 @@
         <div class="col-12 off-12-small">
           <hr class="block_end">
         </div>
-        <div class="col-3 col-12-small">
-          <div class="image fit"> <video autoplay loop muted playsinline poster="videos/danyka_plate_logotype.jpg">
-        <source src="videos/danyka_plate_logotype.mp4" type="video/mp4">
-      </video> </div>
+        <div class="col-4 col-12-small">
+          <div class="image fit">
+            <video autoplay loop muted playsinline poster="videos/danyka_plate_logotype.jpg" style="filter: brightness(105%) contrast(105%);">
+              <source src="videos/danyka_plate_logotype.mp4" type="video/mp4">
+            </video>
+          </div>
           <hr class="block2">
         </div>
         <div class="col-3 col-12-small">
@@ -433,12 +437,12 @@
               лит. А / ТРК &laquo;Норд&raquo;</li>
             <li class="title bd_tx">Звоните</li>
             <li style="margin-bottom:2rem;"><a href="tel:+79319945030" class="hover_underline">+7 (931) 994-50-30</a></li>
-            <li class="title bd_tx">Мы работаем</li>
-            <li class="bd_tx" style="font-size:4rem;">24<span class="rg_tx" style="margin:0 0.15rem;">/</span>7</li>
+            <li class="md_tx" style="margin-bottom:-1rem;">Мы работаем</li>
+            <li class="bd_tx" style="font-size:4.25rem;">24<span class="rg_tx" style="margin:0 0.15rem;">/</span>7</li>
           </ul>
           <hr class="block2">
         </div>
-        <div class="col-6 col-12-small" style="padding-right: 14px;">
+        <div class="col-5 col-12-small" style="padding-right: 14px;">
           <div class="image fit" style="box-shadow:14px 14px 0 0 var(--primary-red);"><img src="imgs/danyka_yandex_map.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="block">
         </div>
@@ -798,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateSlider();
 });
-</script>
+</script> 
 <script>
 const offer = document.querySelector('.offer');
 const hideThreshold = 500;
