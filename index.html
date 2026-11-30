@@ -124,6 +124,54 @@
 }
 }
 </style>
+<style>
+.promo-modal {
+	position: fixed;
+	background-image: url(imgs/danyka_offer_bg.jpg);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	background-color: var(--primary-black-beetroot);
+	inset: 0;
+	margin: auto;
+	height: fit-content;
+	border: none;
+	border-radius: 12px;
+	padding: 32px 24px 24px;
+	max-width: 400px;
+	width: 90%;
+	color: var(--primary-sun);
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+	text-align: center;
+}
+ .promo-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+.close-btn {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	background: none;
+	border: none;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	color: #fff;
+}
+.close-btn:hover {
+	color: #000;
+}
+.action-btn {
+	display: inline-block;
+	margin-top: 16px;
+	padding: 12px 24px;
+	background: var(--primary-black-beetroot);
+	color: #fff;
+	text-decoration: none;
+	border-radius: 0;
+}
+</style>
 </head><body class="is-preload">
 <div id="wrapper"> 
   
@@ -132,8 +180,32 @@
   <section id="offer" class="wrapper style1">
     <div class="inner">
       <div class="offer_box">
-        <div class="offer"><a href="https://danyka-cafe.github.io/ru/"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div>
+        <div id="openModalBtn" class="offer"><a href="#"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div>
       </div>
+      <dialog id="promoModal" class="promo-modal">
+        <button id="closeModalBtn" class="close-btn" aria-label="Закрыть">&times;</button>
+        <h3 class="bd_d" style="line-height:0.9; margin-bottom:1rem;">Специальное предложение!</h3>
+        <p style="line-height:0.9;">Получите скидку 25% при оформлении заказа сегодня.</p>
+        <a href="https://danyka-cafe.github.io/ru/" class="action-btn">Забрать скидку</a> </dialog>
+      <script>
+    const modal = document.getElementById('promoModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    openBtn.addEventListener('click', () => {
+      modal.showModal();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.close();
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.close();
+      }
+    });
+  </script> 
     </div>
   </section>
   
@@ -351,14 +423,10 @@
     <div class="inner">
       <div class="row">
         <div class="col-12 col-12-small">
-          <hr class="block_start">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-12 col-12-small">
-          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/d_icon_img_run.svg" width="350rem;" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="mini">
-          <h2 class="md_d t_color_sun">Комплексный обед</h2>
+          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/danyka_24.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="mini">
+          <h1 class="md_d t_color_sun">Комплексный обед</h1>
           <hr class="block">
         </div>
       </div>
@@ -367,10 +435,16 @@
           <div class="image fit rounded"><img src="imgs/danyka_lunch_pres.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="block">
         </div>
-        <div class="col-6 col-12-small">
-          <h1 class="bd_d t_color_do">Фалафель</h1>
+        <div class="col-6 col-12-small align-left">
+          <h2 class="md_tx t_color_sun">Суп дня</h2>
           <hr class="mini">
-          <div class="image fit"><img src="imgs/danyka_menu_falafel.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <h2 class="md_tx t_color_sun">Горячее на выбор</h2>
+          <hr class="mini">
+          <h2 class="md_tx t_color_sun">Салат</h2>
+          <hr class="mini">
+          <h2 class="md_tx t_color_sun">Чай<span class="rg_tx" style="margin:0 0.15rem;">/</span>компот</h2>
+          <hr class="mini">
+          <h2 class="md_tx t_color_sun">Хлеб</h2>
           <hr class="block">
         </div>
       </div>
@@ -393,7 +467,7 @@
       </div>
       <div class="row">
         <div class="col-12 col-12-small">
-          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/d_icon_img_run.svg" width="350rem;" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/d_icon_img_run.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="mini">
           <h2 class="md_d">Мы в соцсетях</h2>
           <hr class="mini">
@@ -415,13 +489,13 @@
   
   <!-- END -->
   
-  <section id="contact" class="wrapper style1 invert align-left">
+  <section id="contact" class="wrapper style1 invert color_beetroot align-left">
     <div class="inner t_color_sun">
       <div class="row">
         <div class="col-12 off-12-small">
           <hr class="block_end">
         </div>
-        <div class="col-6 col-12-small">
+        <div class="col-5 col-12-small">
           <div class="image fit">
             <video autoplay loop muted playsinline poster="videos/danyka_plate_logotype.png" style="filter: brightness(100%) contrast(103%);">
               <source src="videos/danyka_plate_logotype.mp4" type="video/mp4">
@@ -442,7 +516,7 @@
           </ul>
           <hr class="block2">
         </div>
-        <div class="col-3 col-12-small">
+        <div class="col-4 col-12-small">
           <ul class="bottommenu rg_tx">
             <li class="title bd_d">Кафе Данька</li>
             <li style="margin-bottom:3rem;">Санкт–Петербург,<br>
@@ -457,12 +531,12 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-6 col-11-small align-left">
+        <div class="col-5 col-11-small align-left">
           <ul class="bottommenu_hor">
             <li class="rg_tx">All content &copy; <script>document.write(Date().split(' ')[3])</script> Кафе Данька</li>
           </ul>
         </div>
-        <div class="col-5 off-12-small">
+        <div class="col-6 off-12-small">
           <ul class="bottommenu_hor">
             <li class="md_tx">Быстро. Вкусно. Сытно.</li>
           </ul>
