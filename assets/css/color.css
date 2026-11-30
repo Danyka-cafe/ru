@@ -1,15 +1,12 @@
 :root {
- --primary-dbeetroot: rgba(90, 10, 20, 1);
+ --primary-beetroot: rgba(90, 10, 20, 1);
 }
 :root {
- --primary-daubergine: rgba(35, 10, 55, 1);
+ --primary-aubergine: rgba(35, 10, 55, 1);
 }
 :root {
- --primary-dcavolo: rgba(0, 35, 15, 1);
+ --primary-cavolo: rgba(5, 40, 20, 1);
 }
-
-
-
 :root {
  --primary-sun: rgba(250, 220, 150, 1);
 }
@@ -17,16 +14,16 @@
  --primary-sky: rgba(190, 220, 230, 1);
 }
 :root {
- --primary-dgold: rgba(195, 150, 100, 1);
+ --primary-gold: rgba(195, 150, 100, 1);
 }
 :root {
- --primary-dred: rgba(245, 60, 45, 1);
+ --primary-red: rgba(245, 60, 45, 1);
 }
 :root {
- --primary-dorange: rgba(250, 135, 50, 1);
+ --primary-orange: rgba(250, 135, 50, 1);
 }
 :root {
- --primary-drose: rgba(250, 200, 215, 1);
+ --primary-rose: rgba(250, 200, 215, 1);
 }
 :root {
  --primary-grey: rgba(245, 240, 230, 1);

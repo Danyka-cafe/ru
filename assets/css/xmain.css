@@ -7,7 +7,7 @@
 	z-index: 4;
 }
 .scrolled {
-	background-color: var(--primary-dbeetroot);
+	background-color: var(--primary-beetroot);
 	transition: 0.3s;
 }
 .container_logotype_lockup_t {
@@ -121,7 +121,7 @@ ul.goup li {
 	background-position: right center; /* Adjusted position so arrow doesn't stick to edge */
 	position: relative;
 	background-color: inherit;
-	color: var(--primary-dbeetroot);
+	color: var(--primary-beetroot);
 	font-size: 1.35rem;
 	width: auto;
 	padding-right: 1.5rem;
@@ -137,7 +137,7 @@ ul.goup li {
 	display: none;
 	text-align: center;
 	position: absolute;
-	background-color: var(--primary-dbeetroot);
+	background-color: var(--primary-beetroot);
 	padding: 1.5rem 0;
 	z-index: 1;
 	border-radius: 1.75rem;
@@ -149,7 +149,7 @@ ul.goup li {
 	-ms-transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, color 0.3s ease-in-out border-radius 0.3s ease;
 	transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, color 0.2s ease-in-out, border-radius 0.3s ease;
 	font-size: 1.35rem;
-	color: var(--primary-dbeetroot);
+	color: var(--primary-beetroot);
 	text-decoration: none;
 	display: flex;
 	justify-content: center;
