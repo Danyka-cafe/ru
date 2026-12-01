@@ -1,14 +1,14 @@
 :root {
- --primary-beetroot: rgba(90, 10, 20, 1);
+ --primary-beetroot: rgba(83, 2, 11, 1);
 }
 :root {
- --primary-aubergine: rgba(40, 10, 55, 1);
+ --primary-aubergine: rgba(33, 5, 51, 1);
 }
 :root {
- --primary-cavolo: rgba(5, 40, 20, 1);
+ --primary-cavolo: rgba(0, 36, 12, 1);
 }
 :root {
- --primary-sun: rgba(250, 220, 150, 1);
+ --primary-sun: rgba(255, 242, 186, 1);
 }
 :root {
  --primary-sky: rgba(190, 220, 230, 1);
@@ -17,7 +17,7 @@
  --primary-gold: rgba(200, 170, 90, 1);
 }
 :root {
- --primary-red: rgba(245, 60, 45, 1);
+ --primary-red: rgba(250, 73, 55, 1);
 }
 :root {
  --primary-orange: rgba(250, 135, 50, 1);
@@ -26,21 +26,15 @@
  --primary-rose: rgba(250, 200, 215, 1);
 }
 :root {
- --primary-blue: rgba(190, 220, 230, 1);
+ --primary-blue: rgba(190, 219, 227, 1);
 }
 :root {
- --primary-grey: rgba(245, 240, 230, 1);
-}
-:root {
- --primary-grey-100: rgba(250, 245, 240, 1);
-}
-:root {
- --primary-grey-150: rgba(245, 235, 220, 1);
+ --primary-grey: rgba(240, 235, 223, 1);
 }
 
 
 :root {
- --primary-beetroot-text: rgba(120, 30, 40, 1);
+ --primary-beetroot-text: rgba(118, 22, 33, 1);
 }
 
 

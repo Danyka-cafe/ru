@@ -164,7 +164,7 @@ html {
 }
 body {
 	background-color: var(--primary-grey);
-	color: var(--primary-beetroot);
+	color: var(--primary-beetroot-text);
 }
 body, input, select, textarea {
 	font-family: "D MidiMd", Helvetica, sans-serif;
