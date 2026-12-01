@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/css/xmain.css" />
 <link rel="stylesheet" href="assets/css/topmenu.css" />
 <link rel="stylesheet" href="assets/css/gallery.css" />
+<link rel="stylesheet" href="assets/css/input.css" />
 <link rel="stylesheet" href="assets/css/color.css" />
 <noscript>
 <link rel="stylesheet" href="assets/css/noscript.css" />
@@ -77,6 +78,19 @@
 	display: block;
 	width: 100%;
 	height: auto;
+}
+#openModalBtn {
+	cursor: pointer;
+}
+#openModalBtn img {
+	-moz-transition: transform 0.2s ease-in-out;
+	-webkit-transition: transform 0.2s ease-in-out;
+	-ms-transition: transform 0.2s ease-in-out;
+	transition: transform 0.2s ease-in-out;
+	object-fit: cover;
+}
+#openModalBtn:hover img {
+	transform: scale(0.9);
 }
 .illu_mandog {
 	width: 45rem;
@@ -136,40 +150,58 @@
 	margin: auto;
 	height: fit-content;
 	border: none;
-	border-radius: 12px;
+	border-radius: 2rem;
 	padding: 32px 24px 24px;
-	max-width: 400px;
+	max-width: 420px;
+	aspect-ratio: 1 / 1;
 	width: 90%;
 	color: var(--primary-sun);
 	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 	text-align: center;
+	overflow: hidden;
 }
- .promo-modal::backdrop {
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(3px);
+.promo-modal h3.special {
+	font-size: 2.8rem;
+}
+.promo-modal h3 {
+	font-size: 1.5rem;
+}
+.promo-modal::backdrop {
+ background: rgba(0, 0, 0, 0.75);
+ backdrop-filter: blur(3px);
 }
 .close-btn {
 	position: absolute;
 	top: 12px;
-	right: 12px;
+	right: 20px;
 	background: none;
 	border: none;
-	font-size: 24px;
+	width: 16px;
+	font-size: 32px;
 	line-height: 1;
 	cursor: pointer;
-	color: #fff;
+	color: var(--primary-sun);
+	border: none;
+	box-shadow: none;
 }
 .close-btn:hover {
-	color: #000;
+	color: var(--primary-sun);
 }
 .action-btn {
-	display: inline-block;
-	margin-top: 16px;
-	padding: 12px 24px;
-	background: var(--primary-black-beetroot);
-	color: #fff;
+	position: absolute;
+	width: 50%;
+	bottom: 12px;
+	padding: 14px 16px;
+	background: var(--primary-sun);
+	color: var(--primary-beetroot);
 	text-decoration: none;
 	border-radius: 0;
+	font-size: 1.15rem;
+	transform: translate(-50%, -50%);
+}
+.action-btn:hover {
+	background: var(--primary-beetroot);
+	color: var(--primary-sun);
 }
 </style>
 </head><body class="is-preload">
@@ -180,13 +212,21 @@
   <section id="offer" class="wrapper style1">
     <div class="inner">
       <div class="offer_box">
-        <div id="openModalBtn" class="offer"><a href="#"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div>
+        <div id="openModalBtn" class="offer"><img src="imgs/25offer.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
       </div>
-      <dialog id="promoModal" class="promo-modal">
-        <button id="closeModalBtn" class="close-btn" aria-label="Закрыть">&times;</button>
-        <h3 class="bd_d" style="line-height:0.9; margin-bottom:1rem;">Специальное предложение!</h3>
-        <p style="line-height:0.9;">Получите скидку 25% при оформлении заказа сегодня.</p>
-        <a href="https://danyka-cafe.github.io/ru/" class="action-btn">Забрать скидку</a> </dialog>
+      <dialog id="promoModal" class="promo-modal"> 
+        <!-- <button id="closeModalBtn" class="close-btn" aria-label="Закрыть">&times;</button> -->
+        <div id="closeModalBtn" class="close-btn"><img src="imgs/icons/icon_close.svg" onContextMenu="return false;" alt="" /></div>
+        <h3 class="special bd_d" style="line-height:0.9; margin-bottom:1rem;">Наше<br>
+          предложение!</h3>
+        <div style="position:absolute; width:100%; top:50%; left:50%; transform: translate(-50%,-50%);">
+          <div class="image fit" style="margin-bottom:1rem;"><img src="imgs/icons/line_sq_small.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <h3 style="line-height:1.2;">Получите скидку</h3>
+          <h1 class="special_one bd_tx">25%</h1>
+          <h3 style="line-height:1.2;">при оформлении заказа<br>
+            сегодня.</h3>
+        </div>
+        <span class="md_tx"><a href="https://danyka-cafe.github.io/ru/" class="action-btn">Забрать скидку</a></span> </dialog>
       <script>
     const modal = document.getElementById('promoModal');
     const openBtn = document.getElementById('openModalBtn');
@@ -227,14 +267,24 @@
           <label class="close"></label>
           <div class="wrapper_menu requires-no-scroll">
             <ul class="md_d">
-              <li><a href="https://danyka-cafe.github.io/ru/index.html#aboutus" class="hover_underline">О нас</a></li>
-              <li><a href="https://danyka-cafe.github.io/ru/index.html#menu" class="hover_underline">Наше меню</a></li>
-              <li><a href="https://danyka-cafe.github.io/ru/index.html#lunch" class="hover_underline">Комплексный обед</a></li>
+              <li><a href="https://danyka-cafe.github.io/ru/index.html#aboutus">О нас</a></li>
+              <li><a href="https://danyka-cafe.github.io/ru/index.html#menu">Наше меню</a></li>
+              <li><a href="https://danyka-cafe.github.io/ru/index.html#lunch">Комплексный обед</a></li>
             </ul>
             <ul class="md_d">
-              <li><a href="https://danyka-cafe.github.io/ru/index.html#contact" class="button medium aubergine_shadow">Как нас найти</a></li>
+              <li><a href="https://danyka-cafe.github.io/ru/index.html#contact">Контакты</a></li>
             </ul>
-            <p class="rg_tx t_color_sun" style="opacity:1; font-size:1.25rem; position:absolute; bottom:1rem; margin-left:1rem;"> &copy; <script>document.write(Date().split(' ')[3])</script> Кафе-бистро Данька </p>
+            <ul class="t_color_sun">
+              <li><span class="image fit" style="margin-top:1rem;"><img src="imgs/icons/line_sq_small.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></span></li>
+              <li class="title md_d" style="margin:1rem 0;">Наш адрес</li>
+              <li class="rg_tx">Санкт–Петербург,<br>
+                проспект Просвещения, 19<br>
+                лит. А / ТРК &laquo;Норд&raquo;</li>
+              <li class="rg_tx">+7 (931) 994-50-30</li>
+              <li class="rg_tx" style="margin:1rem 0 -1rem 0;">Мы работаем</li>
+              <li class="bd_tx" style="font-size:4.25rem;">24<span class="rg_tx" style="margin:0 0.15rem;">/</span>7</li>
+            </ul>
+            <p class="rg_tx t_color_sun" style="opacity:1; font-size:1.25rem; position:absolute; bottom:1rem; margin-left:1rem;">All content &copy; <script>document.write(Date().split(' ')[3])</script> Кафе Данька </p>
           </div>
         </div>
       </div>
@@ -260,7 +310,7 @@
           <ul class="topmenu_right md_d">
             <li><a href="#" target="new" name="VK"><img src="imgs/icons/vk_icon_b.svg" onContextMenu="return false;" alt="Кафе-бистро Данька | VK" /></a></li>
             <li><a href="#" target="new" name="Telegram"><img src="imgs/icons/teleg_icon_b.svg" onContextMenu="return false;" alt="Кафе-бистро Данька | Telegram" /></a></li>
-            <li><a href="#contact" class="button medium aubergine_shadow smooth-scroll">Как нас найти</a></li>
+            <li><a href="#contact" class="button medium sun_shadow smooth-scroll">Как нас найти</a></li>
           </ul>
         </div>
       </div>
@@ -333,9 +383,9 @@
     <div class="inner gallery_full">
       <div class="row">
         <div class="col-12 col-12-small">
-          <hr class="block1">
-          <h3 class="md_d t_color_sun">Наше меню</h3>
           <hr class="block">
+          <h2 class="special md_d t_color_sun">Свежий взгляд на быструю еду.</h2>
+          <hr class="block1">
         </div>
       </div>
       <div class="row">
@@ -406,6 +456,8 @@
           <h1 class="bd_d t_color_gold">Напитки</h1>
           <hr class="mini">
           <div class="image fit"><img src="imgs/danyka_menu_drincks.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="block1">
+          <h6 class="rg_tx">*Все цены указанны в рублях</h6>
           <hr class="block">
         </div>
       </div>
@@ -427,25 +479,34 @@
           <div class="image illu_mandog"><img class="illu_mandog" src="imgs/danyka_24.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="mini">
           <h1 class="md_d t_color_sun">Комплексный обед</h1>
+          <hr class="mini">
+          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/line_sq_small.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="mini">
+          <h3 class="rg_tx t_color_sun" style="margin-bottom:1rem;">Мы предлагаем полноценный горячий обед, состоящий из<br>
+            свежеприготовленных блюд.</h3>
+          <h3 class="rg_tx t_color_sun">Готовим с душой, кормим досыта!</h3>
           <hr class="block">
         </div>
       </div>
       <div class="row">
         <div class="col-6 col-12-small">
           <div class="image fit rounded"><img src="imgs/danyka_lunch_pres.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="block">
+          <hr class="block1">
         </div>
-        <div class="col-6 col-12-small align-left">
-          <h2 class="md_tx t_color_sun">Суп дня</h2>
+        <div class="col-5 col-12-small align-left">
+          <div class="image fit"><img src="imgs/danyka_menu_lunch.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <!-- <h2 class="special md_tx t_color_sun">Суп дня</h2>
+          <h2 class="special md_tx t_color_sun" style="margin-bottom:0.25rem;">Горячее на выбор</h2>
+          <p class="rg_tx t_color_sun">или Мини Шавервма</p>
           <hr class="mini">
-          <h2 class="md_tx t_color_sun">Горячее на выбор</h2>
+          <h2 class="special md_tx t_color_sun">Салат</h2>
           <hr class="mini">
-          <h2 class="md_tx t_color_sun">Салат</h2>
+          <h2 class="special md_tx t_color_sun">Чай<span class="rg_tx" style="margin:0 0.15rem;">/</span>компот</h2>
           <hr class="mini">
-          <h2 class="md_tx t_color_sun">Чай<span class="rg_tx" style="margin:0 0.15rem;">/</span>компот</h2>
-          <hr class="mini">
-          <h2 class="md_tx t_color_sun">Хлеб</h2>
-          <hr class="block">
+          <h2 class="special md_tx t_color_sun">Хлеб</h2>
+          <hr class="lineer">
+          <h1 class="md_tx t_color_blue">&#8211;350<span class="rg_tx" style="margin:0 0.15rem;">₽</span></h1> -->
+          <hr class="block1">
         </div>
       </div>
       <div class="row">
@@ -501,7 +562,6 @@
               <source src="videos/danyka_plate_logotype.mp4" type="video/mp4">
             </video>
           </div>
-          <hr class="block2">
         </div>
         <div class="col-3 col-12-small">
           <ul class="bottommenu rg_tx">
@@ -514,20 +574,47 @@
             <li class="md_tx" style="margin-bottom:-1rem;">Мы работаем</li>
             <li class="bd_tx" style="font-size:4.25rem;">24<span class="rg_tx" style="margin:0 0.15rem;">/</span>7</li>
           </ul>
-          <hr class="block2">
+          <hr class="block1">
         </div>
         <div class="col-4 col-12-small">
-          <ul class="bottommenu rg_tx">
-            <li class="title bd_d">Кафе Данька</li>
-            <li style="margin-bottom:3rem;">Санкт–Петербург,<br>
-              проспект Просвещения, 19<br>
-              лит. А / ТРК &laquo;Норд&raquo;</li>
-            <li class="title bd_tx">Звоните</li>
-            <li style="margin-bottom:2rem;"><a href="tel:+79319945030" class="hover_underline">+7 (931) 994-50-30</a></li>
-            <li class="md_tx" style="margin-bottom:-1rem;">Мы работаем</li>
-            <li class="bd_tx" style="font-size:4.25rem;">24<span class="rg_tx" style="margin:0 0.15rem;">/</span>7</li>
+          <ul class="bottommenu">
+            <li class="title bd_d" style="margin-bottom:-1rem;">Связаться с нами</li>
           </ul>
-          <hr class="block2">
+          <form method="" action="#">
+            <div class="fields rg_tx">
+              <div class="field half">
+                <label for="name" style="margin-bottom:1rem">Имя*</label>
+                <input type="text" name="name" id="name" value="" />
+              </div>
+              <div class="field half">
+                <label for="email" style="margin-bottom:1rem">Email*</label>
+                <input type="email" name="email" id="email" value="" />
+              </div>
+              <div class="field">
+                <label for="message" style="margin-bottom:1rem;">Сообщение</label>
+                <textarea name="message" id="message" style="padding:1rem;" rows="6"></textarea>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem;">
+              <input type="radio" id="copy" name="copy" />
+              <label for="copy">
+              <div style="padding-top:0.25rem;">Я даю согласие обработку своих персональных данных</div>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="human" name="human" checked />
+              <label for="human">
+              <div style="padding-top:0.35rem;">Я согласен на публикацию отзывов</div>
+              </label>
+            </div>
+            <hr>
+            <ul class="special">
+              <li class="block" style="width:100svh;">
+                <input class="button medium sun_shadow md_tx" type="submit" name="submit" id="submit" value="Отправить" />
+              </li>
+            </ul>
+          </form>
+          <hr class="block_space">
         </div>
       </div>
       <div class="row">
@@ -550,79 +637,6 @@
     </div>
   </section>
 </div>
-
-<!-- END
-  
-  <section id="contact" class="wrapper style1 color_red align-left">
-    <div class="inner t_color_sun">
-      <div class="row">
-        <div class="col-12 off-12-small">
-          <hr class="block_end">
-        </div>
-        <div class="col-3 col-12-small">
-          <div class="logotype_lockup_b"> <a href="https://danyka-cafe.github.io/ru/"><img src="imgs/brand/danyka_logotype_mark_sun.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a> </div>
-          <hr class="block2">
-        </div>
-        <div class="col-2 col-12-small">
-          <ul class="bottommenu md_tx">
-            <li class="bd_tx" style="margin-bottom:2rem;">
-              <h2 class="special_one"><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">Школа</a></h2>
-            </li>
-            <li><a href="https://webehoove.github.io/teenyweeny/visual-identity/logotype/" class="hover_underline">О нас</a></li>
-            <li><a href="https://webehoove.github.io/teenyweeny/visual-identity/typography/" class="hover_underline">Новости</a></li>
-            <li><a href="https://webehoove.github.io/teenyweeny/visual-identity/color/" class="hover_underline">Пробное занятие</a></li>
-          </ul>
-          <hr class="block">
-        </div>
-        <div class="col-3 col-12-small">
-          <ul class="bottommenu md_tx">
-            <li class="" style="margin-bottom:2rem;">
-              <h2 class="special_one"><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">Программы</a></h2>
-            </li>
-            <li><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">К школе готов!</a></li>
-            <li><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">Интенсив по чтению</a></li>
-            <li><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">Интенсив по чтению</a></li>
-          </ul>
-          <hr class="block">
-        </div>
-        <div class="col-3 col-12-small">
-          <ul class="bottommenu md_tx">
-            <li class="bd_d" style="margin-bottom:3rem;">
-              <h2 class="special_one"><a href="https://webehoove.github.io/teenyweeny/brand-experience/" class="hover_underline">Контакты</a></h2>
-            </li>
-            <li class="title">Наш адрес</li>
-            <li style="margin-bottom:3rem;">Санкт–Петербург,<br>
-              проспект Просвещения, 19<br>
-              лит. А / ТРК &laquo;Норд&raquo;</li>
-            <li class="title">Звоните</li>
-            <li style="margin-bottom:2rem;"><a href="tel:+79319945030" class="hover_underline">+7 (931) 994-50-30</a></li>
-            <li class="title">Мы работаем</li>
-            <li>Понедельник&#8212;Пятница<br>
-              с 9:00 до 17:00</li>
-          </ul>
-          <hr class="block2">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-6 col-11-small align-left">
-          <ul class="bottommenu_hor">
-            <li class="md_tx">All content &copy; <script>document.write(Date().split(' ')[3])</script> Кафе Данька</li>
-          </ul>
-        </div>
-        <div class="col-5 off-12-small">
-          <ul class="bottommenu_hor">
-            <li>Быстро. Вкусно. Сытно.</li>
-          </ul>
-        </div>
-        <div class="col-1 col-1-small">
-          <ul class="goup">
-            <li><span class="image fit"><a href="#wrapper" class="smooth-scroll"><img src="imgs/icons/icon_arrow_maxi_up.svg" onContextMenu="return false;" alt="Наверх" /></a></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-</div> --> 
 
 <!-- Scripts --> 
 
