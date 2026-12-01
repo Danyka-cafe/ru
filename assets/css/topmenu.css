@@ -139,8 +139,10 @@
 }
 .wrapper_menu ul li {
 	display: block;
+	font-size: 1.5rem;
+	line-height: 1.2;
 	text-align: center;
-	padding-bottom: 0.65rem;
+	padding-bottom: 1rem;
 }
 .wrapper_menu ul li a {
 	-webkit-tap-highlight-color: transparent !important;
@@ -148,7 +150,7 @@
 	position: relative;
 	display: inline-block;
 	color: var(--primary-sun);
-	font-size: 1.75rem;
+	font-size: 2rem;
 	line-height: 2.2;
 	height: 3rem;
 	margin: 0;
@@ -156,9 +158,8 @@
 	transition: all 0.2s ease;
 	transition: transform .6s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
-.wrapper_menu .title a {
-	color: var(--primary-sun);
-	font-size: 2rem;
+.wrapper_menu .title {
+	font-size: 1.65rem;
 	line-height: 2.2;
 	height: 3rem;
 	margin: 0;

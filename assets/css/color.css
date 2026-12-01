@@ -2,7 +2,7 @@
  --primary-beetroot: rgba(90, 10, 20, 1);
 }
 :root {
- --primary-aubergine: rgba(35, 10, 55, 1);
+ --primary-aubergine: rgba(40, 10, 55, 1);
 }
 :root {
  --primary-cavolo: rgba(5, 40, 20, 1);
@@ -24,6 +24,9 @@
 }
 :root {
  --primary-rose: rgba(250, 200, 215, 1);
+}
+:root {
+ --primary-blue: rgba(190, 220, 230, 1);
 }
 :root {
  --primary-grey: rgba(245, 240, 230, 1);

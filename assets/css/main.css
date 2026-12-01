@@ -246,6 +246,9 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
 .t_color_rose {
 	color: var(--primary-rose);
 }
+.t_color_blue {
+	color: var(--primary-blue);
+}
 .t_color_white {
 	color: var(--primary-white);
 }
@@ -261,17 +264,17 @@ h1.special {
 	font-size: 7.25rem;
 	line-height: 1;
 }
+h1.special_one {
+	font-size: 4.5rem;
+	line-height: 1;
+}
 h2 {
 	font-size: 3rem;
 	line-height: 1.1;
 }
 h2.special {
-	font-size: 2.5rem;
-	line-height: 1;
-}
-h2.special_one {
-	font-size: 2.35rem;
-	line-height: 1;
+	font-size: 3.25rem;
+	line-height: 1.1;
 }
 h3 {
 	font-size: 2.25rem;
@@ -356,6 +359,10 @@ hr.block_start {
 	border: 0;
 	margin: 2rem 0;
 }
+hr.lineer {
+	border-bottom: 2px solid  var(--primary-sun);
+	margin: 2rem 0;
+}
 hr.block_end {
 	margin: 1rem 0;
 }
@@ -412,16 +419,16 @@ h1 {
 h1.special {
 	font-size: 4.15rem;
 }
+h1.special_one {
+	font-size: 4.15rem;
+}
 h2 {
-	font-size: 1.8rem;
+	font-size: 1.75rem;
 	line-height: 1.1;
 }
 h2.special {
-	font-size: 2.7rem;
-	line-height: .8;
-}
-h2.special_one {
-	font-size: 2.5rem;
+	font-size: 2.35rem;
+	line-height: 1.1;
 }
 h3 {
 	font-size: 1.65rem;
@@ -432,11 +439,11 @@ h4 {
 }
 h5 {
 	font-size: 1.35rem;
-	line-height: 1;
+	line-height: 1.1;
 }
 h6 {
 	font-size: 1.15rem;
-	line-height: 1;
+	line-height: 1.1;
 }
 hr {
 	margin: 0.75rem 0;
@@ -461,11 +468,6 @@ hr.block_start {
 }
 hr.block_end {
 	margin: 0;
-}
-}
- @media screen and (max-width: 375px) {
-h1.special_one {
-	font-size: 2.8rem;
 }
 }
 a {
@@ -677,6 +679,7 @@ input[type="submit"], input[type="reset"], input[type="button"], button, .button
 	transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, color 0.2s ease-in-out, border-radius 0.3s ease;
 	cursor: pointer;
 	display: inline-block;
+	border: none;
 	text-align: center;
 	text-decoration: none;
 	white-space: nowrap;
@@ -705,7 +708,7 @@ button.medium, .button.medium {
 	justify-content: center;
 	padding: 0 1rem;
 	text-align: center;
-	border-radius: 1rem;
+	border-radius: 0;
 }
 button.medium:hover, .button.medium:hover {
 	border-radius: 1.75rem;
@@ -731,45 +734,20 @@ button.small:hover, .button.small:hover {
 input[type="submit"].disabled, input[type="submit"]:disabled, input[type="reset"].disabled, input[type="reset"]:disabled, input[type="button"].disabled, input[type="button"]:disabled, button.disabled, button:disabled, .button.disabled, .button:disabled {
 	pointer-events: none;
 }
-button.aubergine_shadow, .button.aubergine_shadow {
+button.sun_shadow, .button.sun_shadow {
 	background-color: transparent;
-	box-shadow: inset 0 0 0 2px var(--primary-aubergine);
-	color: var(--primary-aubergine) !important;
+	box-shadow: inset 0 0 0 2px var(--primary-sun);
+	color: var(--primary-sun) !important;
 }
-button.aubergine_shadow:hover, .button.aubergine_shadow:hover {
-	background-color: var(--primary-aubergine);
-	box-shadow: inset 0 0 0 2px var(--primary-aubergine);
-	color: var(--primary-white) !important;
+button.sun_shadow:hover, .button.sun_shadow:hover {
+	background-color: var(--primary-sun);
+	box-shadow: inset 0 0 0 2px var(--primary-sun);
+	color: var(--primary-beetroot) !important;
 }
-button.aubergine_shadow:active, .button.aubergine_shadow:active {
-	background-color: var(--primary-aubergine);
-	box-shadow: inset 0 0 0 2px var(--primary-aubergine);
-	color: var(--primary-white) !important;
-}
-button.aubergine, .button.aubergine {
-	background-color: var(--primary-aubergine);
-	color: var(--primary-white) !important;
-}
-button.aubergine:hover, .button.aubergine:hover {
-	background-color: transparent;
-	box-shadow: inset 0 0 0 2px var(--primary-aubergine);
-	color: var(--primary-aubergine) !important;
-}
-button.aubergine:active, .button.aubergine:active {
-	background-color: transparent;
-	box-shadow: inset 0 0 0 2px var(--primary-aubergine);
-	color: var(--primary-aubergine) !important;
-}
-button.red, .button.red {
-	background-color: var(--primary-red);
-	color: rgba(255, 255, 255, 1) !important;
-}
-button.red:hover, .button.red:hover {
-	background-color: var(--primary-red) !important;
-	color: rgba(255, 255, 255, 1) !important;
-}
-button.red:active, .button.red:active {
-	background-color: var(--primary-red);
+button.sun_shadow:active, .button.sun_shadow:active {
+	background-color: var(--primary-sun);
+	box-shadow: inset 0 0 0 2px var(--primary-sun);
+	color: var(--primary-beetroot) !important;
 }
  @media screen and (max-width: 1024px) {
 button.large, .button.large, .button.large_a_red, .button.large_a_npurple {
@@ -1986,13 +1964,13 @@ body.is-preload .banner.onload-image-fade-in .image img {
 }
 #wrapper > .invert {
 	background-color: var(--primary-black-beetroot);
-	color: rgba(255, 255, 255, 1);
+	color: var(--primary-sun);
 }
 #wrapper > .invert input, #wrapper > .invert select, #wrapper > .invert textarea {
-	color: rgba(255, 255, 255, 1);
+	color: var(--primary-sun);
 }
 #wrapper > .invert p {
-	color: rgba(255, 255, 255, 1);
+	color: var(--primary-sun);
 }
 #wrapper > .invert a {
 	color: var(--primary-sun);
@@ -2013,24 +1991,12 @@ body.is-preload .banner.onload-image-fade-in .image img {
 	border-color: rgba(255, 255, 255, .5);
 }
 #wrapper > .invert input[type="text"], #wrapper > .invert input[type="password"], #wrapper > .invert input[type="email"], #wrapper > .invert input[type="tel"], #wrapper > .invert input[type="search"], #wrapper > .invert input[type="url"], #wrapper > .invert select, #wrapper > .invert textarea {
-	border-color: rgba(255, 255, 255, 0.25);
+	border: none;
+	box-shadow: none;
 }
 #wrapper > .invert input[type="text"]:focus, #wrapper > .invert input[type="password"]:focus, #wrapper > .invert input[type="email"]:focus, #wrapper > .invert input[type="tel"]:focus, #wrapper > .invert input[type="search"]:focus, #wrapper > .invert input[type="url"]:focus, #wrapper > .invert select:focus, #wrapper > .invert textarea:focus {
-	border-color: #000;
-	box-shadow: 0 0 0 1px #000;
-}
-#wrapper > .invert button.aubergine_shadow, #wrapper > .invert .button.aubergine_shadow {
-	background-color: transparent;
-	box-shadow: inset 0 0 0 2px var(--primary-sun);
-	color: var(--primary-sun) !important;
-}
-#wrapper > .invert button.aubergine_shadow:hover, #wrapper > .invert .button.aubergine_shadow:hover {
-	box-shadow: inset 0 0 0 2px var(--primary-sun);
-	color: var(--primary-sun) !important;
-}
-#wrapper > .invert button.aubergine_shadow:active, #wrapper > .invert .button.aubergine_shadow:active {
-	box-shadow: inset 0 0 0 2px var(--primary-sun);
-	color: var(--primary-sun) !important;
+	border: none;
+	box-shadow: none;
 }
  #wrapper > .invert ::-webkit-input-placeholder {
  color: #ffffff !important;
