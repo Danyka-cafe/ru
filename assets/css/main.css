@@ -243,6 +243,9 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
 .t_color_gold {
 	color: var(--primary-gold);
 }
+.t_color_brown {
+	color: var(--primary-brown);
+}
 .t_color_rose {
 	color: var(--primary-rose);
 }
