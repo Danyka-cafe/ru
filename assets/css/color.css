@@ -17,7 +17,7 @@
  --primary-gold: rgba(200, 170, 90, 1);
 }
 :root {
- --primary-brown: rgba(210, 100, 100, 1);
+ --primary-brown: rgba(220, 100, 117, 1);
 }
 :root {
  --primary-red: rgba(250, 73, 55, 1);
@@ -38,6 +38,9 @@
 
 :root {
  --primary-beetroot-text: rgba(110, 28, 24, 1);
+}
+:root {
+ --primary-beetroot-mark: rgba(153, 0, 30, 1);
 }
 
 
