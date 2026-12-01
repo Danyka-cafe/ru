@@ -1874,17 +1874,17 @@ body.is-preload .banner.onload-image-fade-in .image img {
  @media screen and (max-width: 1180px) {
 .wrapper.style2 > .inner {
 	position: fixed;
-	padding: 0 1.5rem 1.25rem 1.5rem;
+	padding: 0 1.5rem;
 }
 }
  @media screen and (max-width: 736px) {
 .wrapper.style2 > .inner {
-	padding: 0.25rem 1.35rem 1rem 1.35rem;
+	padding: 0 1.35rem;
 }
 }
  @media screen and (max-width: 360px) {
 .wrapper.style2 > .inner {
-	padding: 0.25rem 1.35rem 1rem 1.35rem;
+	padding: 0 1.35rem;
 }
 }
 /* Wrapper (style3) */
