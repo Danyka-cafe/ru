@@ -3,8 +3,8 @@
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 74 74" style="enable-background:new 0 0 74 74;" xml:space="preserve">
 <style type="text/css">
-	.st0{opacity:0;fill:#FADC96;}
-	.st1{fill:none;stroke:#FADC96;stroke-width:7;stroke-miterlimit:10;}
+	.st0{fill:#FADC96;fill-opacity:0;}
+	.st1{fill:none;stroke:#FFF2BA;stroke-width:7;stroke-miterlimit:10;}
 </style>
 <rect class="st0" width="74" height="74"/>
 <line class="st1" x1="6.3" y1="6.3" x2="67.8" y2="67.8"/>
