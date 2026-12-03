@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  /* Скрываем системное выделение при долгом тапе на мобильных */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  /* Скорость регулируется временем (35s — медленно) */
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.feat-item {
+  /* 3 полных + по 1/3 с каждой стороны = 3.666 блоков на экран */
+  --visible-count: calc(3 + 2 / 3);
+  --gap: 30px;
+
+  flex: 0 0 auto;
+  width: calc((100vw / var(--visible-count)) - var(--gap));
+  margin-right: var(--gap);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  aspect-ratio: 1 / 1;
+
+  /* Оформление для наглядности */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-cavolo);
+  border: 2px solid var(--primary-sun);
+  padding: 2rem;
+  border-radius: 2rem;
+}
+
+/* Разные цвета для визуального контроля склейки */
+.block_feat_01,
+.block_feat_02,
+.block_feat_03,
+.block_feat_04,
+.block_feat_05,
+.block_feat_06 {
+  background-color: var(--primary-cavolo);
+  /* Переход задаем в базовом состоянии — работает и туда, и обратно */
+  -moz-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+  -webkit-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+  -ms-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+  transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+}
+
+.block_feat_01 { transform: rotate(3deg); }
+.block_feat_02 { transform: rotate(-5deg); }
+.block_feat_03 { transform: rotate(6deg); }
+.block_feat_04 { transform: rotate(2deg); }
+.block_feat_05 { transform: rotate(-8deg); }
+.block_feat_06 { transform: rotate(4deg); }
+
+/* Десктоп: наведение мыши */
+@media (hover: hover) and (pointer: fine) {
+  .block_feat_01:hover,
+  .block_feat_02:hover,
+  .block_feat_03:hover,
+  .block_feat_04:hover,
+  .block_feat_05:hover,
+  .block_feat_06:hover {
+    transform: rotate(0deg);
+    background-color: var(--primary-sun);
+    color: var(--primary-cavolo);
+  }
+}
+
+/* Мобильные: удержание при нажатии */
+.block_feat_01:active,
+.block_feat_02:active,
+.block_feat_03:active,
+.block_feat_04:active,
+.block_feat_05:active,
+.block_feat_06:active {
+  transform: rotate(0deg);
+  background-color: var(--primary-sun);
+}
+
+/* Бесшовный сдвиг ровно на половину трека (длину одного полного набора) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Остановка на десктопе при наведении мыши */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+  .feat-item {
+    /* 1 полный + по 1/3 с каждой стороны = 1.666 блоков на экран */
+    --visible-count: calc(1 + 2 / 3);
+    --gap: 12px;
+  }
+
+  /* Остановка на мобильных при нажатии и удержании пальца */
+  .marquee-wrapper:active .marquee-track {
+    animation-play-state: paused;
+  }
+}
