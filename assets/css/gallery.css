@@ -7,6 +7,7 @@
 :root {
   --gap: 20px;
   --items-visible: 1.15;
+  --gallery-offset: 1.35rem;
 }
 
 @media (min-width: 768px) {
@@ -26,6 +27,7 @@
   width: 100%;
   overflow: hidden;
   container-type: inline-size;
+  scroll-padding-left: var(--gallery-offset);
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -40,6 +42,8 @@
   gap: var(--gap);
   align-items: center;
   width: max-content;
+  padding-left: var(--gallery-offset);
+  padding-right: var(--gallery-offset);
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
 }
@@ -49,7 +53,7 @@
 }
 
 .gallery-item {
-  width: calc((100cqw - (var(--gap) * (var(--items-visible) - 1))) / var(--items-visible));
+  width: calc((100cqw - var(--gallery-offset) - (var(--gap) * (var(--items-visible) - 1))) / var(--items-visible));
   flex-shrink: 0;
   border-radius: 2rem;
   box-shadow: 10px 10px 0 0 rgba(70, 30, 25, 0);
@@ -70,6 +74,7 @@
   display: block;
   pointer-events: none;
 }
+
 ul.gallery-btn-c {
   width: 100%;
   display: flex;
@@ -77,11 +82,13 @@ ul.gallery-btn-c {
   margin-top: 1rem;
   cursor: pointer;
 }
+
 ul.gallery-btn-c li img {
   position: relative;
   border: none;
   width: 5rem;
 }
+
 .gallery-btn {
   background-color: transparent;
   z-index: 10;
@@ -99,10 +106,10 @@ ul.gallery-btn-c li img {
   transform: scale(1);
 }
 
-
 @media (max-width: 767px) {
   .gallery-item {
-    width: calc((100vw - 32px - (12px * 0.15)) / 1.15);
+    width: calc((100vw - 32px - var(--gallery-offset) - (12px * 0.15)) / 1.15);
+    scroll-snap-align: start;
   }
 
   .gallery-viewport {
@@ -112,31 +119,33 @@ ul.gallery-btn-c li img {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     cursor: default;
+	scroll-behavior: smooth;
   }
-  
+
   .gallery-viewport::-webkit-scrollbar {
     display: none;
   }
 
   .gallery-track {
+    padding-left: var(--gallery-offset);
+    padding-right: var(--gallery-offset);
     transition: none !important;
     transform: none !important;
   }
 
-  .gallery-item {
-    scroll-snap-align: start;
-  }
   ul.gallery-btn-c {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-top: 1rem;
-  cursor: pointer;
-}
-ul.gallery-btn-c li img {
-  width: 5rem;
-}
-.gallery-btn:hover {
-  transform: scale(1);
-}
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    cursor: pointer;
+  }
+
+  ul.gallery-btn-c li img {
+    width: 5rem;
+  }
+
+  .gallery-btn:hover {
+    transform: scale(1);
+  }
 }
