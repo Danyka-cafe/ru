@@ -243,8 +243,8 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
 .t_color_gold {
 	color: var(--primary-gold);
 }
-.t_color_brown {
-	color: var(--primary-brown);
+.t_color_pink {
+	color: var(--primary-pink);
 }
 .t_color_rose {
 	color: var(--primary-rose);
@@ -362,10 +362,6 @@ hr.block_start {
 	border: 0;
 	margin: 2rem 0;
 }
-hr.lineer {
-	border-bottom: 2px solid  var(--primary-sun);
-	margin: 2rem 0;
-}
 hr.block_end {
 	margin: 1rem 0;
 }
@@ -437,7 +433,7 @@ h3 {
 	font-size: 1.65rem;
 }
 h4 {
-	font-size: 1.35rem;
+	font-size: 1.45rem;
 	line-height: 1.1;
 }
 h5 {
@@ -497,7 +493,7 @@ a:active, a:visited:active {
 	height: 2px;
 	bottom: 0;
 	left: 0;
-	background-color: var(--primary-beetroot);
+	background-color: var(--primary-beetroot-text);
 	transform-origin: bottom left;
 	transition: transform 0.25s ease-out;
 }
@@ -518,7 +514,7 @@ a:active, a:visited:active {
 	height: 2px;
 	bottom: 0;
 	left: 0;
-	background-color: var(--primary-beetroot);
+	background-color: var(--primary-beetroot-text);
 	transform-origin: bottom left;
 	transition: transform 0.25s ease-out;
 }
@@ -831,7 +827,7 @@ button.small, .button.small {
 	width: 100%
 }
 .rounded img, .rounded video {
-	border-radius: 2rem;
+	border-radius: 1.5rem;
 }
 }
 /* List */
@@ -2040,6 +2036,9 @@ body.is-preload .banner.onload-image-fade-in .image img {
 #wrapper > .color_cavolo {
 	background-color: var(--primary-cavolo);
 }
+#wrapper > .color_beetroot_mark {
+	background-color: var(--primary-beetroot-mark);
+}
 #wrapper > .color_sun {
 	background-color: var(--primary-sun);
 }
@@ -2048,6 +2047,9 @@ body.is-preload .banner.onload-image-fade-in .image img {
 }
 #wrapper > .color_orange {
 	background-color: var(--primary-orange);
+}
+#wrapper > .color_pink {
+	background-color: var(--primary-pink);
 }
 #wrapper > .color_rose {
 	background-color: var(--primary-rose);
