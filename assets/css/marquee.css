@@ -17,7 +17,7 @@
   display: flex;
   width: max-content;
   /* Скорость регулируется временем (35s — медленно) */
-  animation: marquee-scroll 35s linear infinite;
+  animation: marquee-scroll 25s linear infinite;
 }
 
 .feat-item {
@@ -87,6 +87,7 @@
 .block_feat_06:active {
   transform: rotate(0deg);
   background-color: var(--primary-sun);
+  color: var(--primary-cavolo);
 }
 
 /* Бесшовный сдвиг ровно на половину трека (длину одного полного набора) */
