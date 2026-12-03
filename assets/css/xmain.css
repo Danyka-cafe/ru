@@ -16,7 +16,8 @@
 }
 .logotype_lockup_t {
 	position: absolute;
-	width: 9rem;
+	width: 12rem;
+	top: 1rem;
 	transform: scale(1);
 	z-index: 3;
 }
@@ -170,7 +171,8 @@ ul.goup li {
 }
  @media screen and (max-width: 1366px) {
 .logotype_lockup_t {
-	width: 8rem;
+	width: 10rem;
+	top: 0.75rem;
 }
 .logotype_lockup_b {
 	width: 18rem;
@@ -178,7 +180,7 @@ ul.goup li {
 }
  @media screen and (max-width: 1280px) {
 .logotype_lockup_t {
-	width: 7.5rem;
+	width: 10rem;
 }
 .logotype_lockup_b {
 	width: 18rem;
