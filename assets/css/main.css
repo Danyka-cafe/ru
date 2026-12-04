@@ -276,7 +276,7 @@ h2 {
 	line-height: 1.1;
 }
 h2.special {
-	font-size: 3.25rem;
+	font-size: 3.5rem;
 	line-height: 1.1;
 }
 h3 {
@@ -285,7 +285,11 @@ h3 {
 }
 h4 {
 	font-size: 1.5rem;
-	line-height: 1.1;
+	line-height: 1.2;
+}
+h4.special {
+	font-size: 2rem;
+	line-height: 1.3;
 }
 h5 {
 	font-size: 1.35rem;
@@ -401,6 +405,10 @@ hr.block_start {
 h2.special_one {
 	font-size: 2rem;
 }
+h4.special {
+	font-size: 1.5rem;
+	line-height: 1.1;
+}
 }
  @media screen and (max-width: 768px) {
 hr.block_end {
@@ -426,15 +434,15 @@ h2 {
 	line-height: 1.1;
 }
 h2.special {
-	font-size: 2.35rem;
+	font-size: 2.5rem;
 	line-height: 1.1;
 }
 h3 {
 	font-size: 1.65rem;
 }
 h4 {
-	font-size: 1.45rem;
-	line-height: 1.1;
+	font-size: 1.5rem;
+	line-height: 1.2;
 }
 h5 {
 	font-size: 1.35rem;
@@ -1460,6 +1468,11 @@ body.is-preload .banner.onload-image-fade-in .image img {
 	left:50%;
 	transform: translate(-50%,0%);
 }
+.banner.style5 .medium {
+	width: 60%;
+	left:50%;
+	transform: translate(-50%,0%);
+}
 .banner.style5 .image {
 	-moz-flex-grow: 0;
 	-webkit-flex-grow: 0;
@@ -1533,6 +1546,9 @@ body.is-preload .banner.onload-image-fade-in .image img {
 .banner.style5 .img_line {
 	width: 100%;
 }
+.banner.style5 .medium {
+	width: 95%;
+}
 }
  @media screen and (max-width: 736px) {
 .banner.style5 {
@@ -1575,13 +1591,13 @@ body.is-preload .banner.onload-image-fade-in .image img {
 	object-position: right;
 }
 .banner .image {
-	background-color: var(--primary-black-beetroot);
+	background-color: inherit;
 }
 .banner.invert .image {
-	background-color: var(--primary-black-beetroot);
+	background-color: inherit;
 }
 .banner.invert .image video {
-	background-color: var(--primary-beetroot);
+	background-color: inherit;
 }
 /* Wrapper (style1) */
 
