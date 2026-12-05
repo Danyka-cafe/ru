@@ -24,13 +24,3 @@ function updateOffer() {
 window.addEventListener('scroll', updateOffer, { passive: true });
 window.addEventListener('resize', updateOffer); 
 updateOffer(); 
-</script> 
-<script>
-  document.querySelectorAll('.wrapper_menu a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      const checkbox = document.getElementById('active');
-      if (checkbox) {
-        checkbox.checked = false;
-      }
-    });
-  });

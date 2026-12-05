@@ -8,8 +8,6 @@ var currentScrollPos = window.pageYOffset;
   }
   prevScrollpos = currentScrollPos;
 }
-</script> 
-<script>
 $(function() {
     var header = $("#navbar");
   
