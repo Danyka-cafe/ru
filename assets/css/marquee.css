@@ -58,8 +58,8 @@
 }
 
 .block_feat_01 { transform: rotate(3deg); }
-.block_feat_02 { transform: rotate(-5deg); }
-.block_feat_03 { transform: rotate(6deg); }
+.block_feat_02 { transform: rotate(-6deg); }
+.block_feat_03 { transform: rotate(7deg); }
 .block_feat_04 { transform: rotate(2deg); }
 .block_feat_05 { transform: rotate(-8deg); }
 .block_feat_06 { transform: rotate(4deg); }
@@ -112,7 +112,7 @@
   .feat-item {
     /* 1 полный + по 1/3 с каждой стороны = 1.666 блоков на экран */
     --visible-count: calc(1 + 2 / 3);
-    --gap: 12px;
+    --gap: 14px;
   }
 
   /* Остановка на мобильных при нажатии и удержании пальца */

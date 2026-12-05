@@ -1,0 +1,40 @@
+.text_col {
+}
+.text_col p {
+	margin: 0 0 10px 0;
+}
+.text_toggle {
+	display: none;
+}
+.more_text_wrapper {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.35s ease;
+}
+.more_text_inner {
+	overflow: hidden;
+}
+.text_toggle:checked ~ .more_text_wrapper {
+	grid-template-rows: 1fr;
+}
+.toggle_link {
+	display: inline-block;
+	font-size: 1.5rem;
+	color: var(--primary-red);
+	margin-top: 1.5rem;
+	text-decoration: none;
+	cursor: pointer;
+	user-select: none;
+}
+.toggle_link:hover {
+	color: var(--primary-red);
+}
+.toggle_link:visited {
+	color: var(--primary-red);
+}
+.toggle_link::before {
+	content: "Подробнее";
+}
+.text_toggle:checked ~ .toggle_link::before {
+	content: "Скрыть";
+}

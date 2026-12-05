@@ -32,6 +32,9 @@
  --primary-blue: rgba(190, 219, 227, 1);
 }
 :root {
+ --primary-green: rgba(56, 165, 100, 1);
+}
+:root {
  --primary-grey: rgba(240, 235, 223, 1);
 }
 
