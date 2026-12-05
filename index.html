@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/css/gallery.css" />
 <link rel="stylesheet" href="assets/css/marquee.css" />
 <link rel="stylesheet" href="assets/css/input.css" />
+<link rel="stylesheet" href="assets/css/text_toggle.css" />
 <link rel="stylesheet" href="assets/css/color.css" />
 <noscript>
 <link rel="stylesheet" href="assets/css/noscript.css" />
@@ -352,7 +353,7 @@
           <hr class="mini">
           <h3 class="md_d">О нас</h3>
           <hr class="block">
-          <h1 class="md_d t_color_red">Данька &#8212; это кафе-бистро с восточной кухней, расположенное в ТРК &laquo;Норд&raquo;.</h1>
+          <h1 class="md_d t_color_red">Данька &#8212; это кафе быстрого питания, расположенное<br>в ТРК Норд.</h1>
           <hr class="mini">
         </div>
       </div>
@@ -360,16 +361,36 @@
     <div class="inner medium">
       <div class="row">
         <div class="col-12 col-12-small">
-          <h2 class="md_tx">Мы готовим на открытом огне мясо и курицу для шавермы, медленно запекаем и обжариваем на гриле мясо и овощи, а также предлагаем широкий выбор ярких закусок и напитков.</h2>
+          <div class="text_col">
+            <input type="checkbox" id="toggle-text" class="text_toggle">
+            <h2 class="md_tx">Мы предлагаем традиционные блюда восточной кухни с широким выбором классических гарниров, салатов, закусок и напитков.</h2>
+            <div class="more_text_wrapper">
+              <div class="more_text_inner">
+                <hr class="mini">
+                <h2 class="md_tx">С момента своего основания компания &laquo;Данька&raquo; тщательно соблюдает и хранит традиции кулинарии.</h2>
+                <hr class="mini">
+                <h2 class="md_tx">Мы готовим курицу и мясо для шавермы на газовом гриле, медленно обжариваем фалафель, доводя их до совершенства.</h2>
+                <hr class="mini">
+                <h2 class="md_tx">Ничто не сравнится с настоящей едой, приготовленной из свежих продуктов высочайшего качества и поданной без добавок и консервантов. В &laquo;Данька&raquo; эта философия лежит в основе всего, что мы делаем. Мы верим в использование только самых лучших ингредиентов и соблюдение отборной и гармоничной рецептуры.</h2>
+              </div>
+            </div>
+            <label for="toggle-text" class="toggle_link md_d"></label>
+          </div>
           <hr class="block">
-          <ul class="md_d">
-            <li style="margin-right:0.75rem;">
-              <h4><a class="hover_underline_off smooth-scroll" href="#menu">Что в меню</a></h4>
-            </li>
-            <li style="margin-left:0.75rem;">
-              <h4><a class="hover_underline_off smooth-scroll" href="#contact">Как нас найти</a></h4>
-            </li>
-          </ul>
+          <div style="display:flex; justify-content:center; gap:1rem;">
+            <ul class="text_icon">
+              <li class="a_left_link"><img class="l_icon_b" src="imgs/icons/icon_arrow_left.svg" onContextMenu="return false;" alt="" /></li>
+              <li>
+                <h4 class="md_d"><a class="hover_underline_off smooth-scroll" href="#menu">Наше меню</a></h4>
+              </li>
+            </ul>
+            <ul class="text_icon">
+              <li>
+                <h4 class="md_d"><a class="hover_underline_off smooth-scroll" href="#contact">Контакты</a></h4>
+              </li>
+              <li class="a_right_link"><img class="l_icon_b" src="imgs/icons/icon_arrow_right.svg" onContextMenu="return false;" alt="" /></li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="row">
@@ -466,12 +487,11 @@
           <div class="image fit"><img src="imgs/danyka_menu_drincks.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="block1">
           <h6 class="rg_tx">*Все цены указанны в рублях</h6>
-          <hr class="block">
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-12-small">
-          <hr class="block1">
+          <hr class="block2">
         </div>
       </div>
     </div>
@@ -479,18 +499,18 @@
   
   <!-- LUNCH -->
   
-  <section id="lunch" class="wrapper style1 color_aubergine align-center">
+  <section id="lunch" class="wrapper style1 invert color_aubergine align-center">
     <div class="inner">
       <div class="row">
         <div class="col-12 col-12-small">
           <hr class="mini">
           <div class="image illu_mandog"><img class="illu_mandog" src="imgs/danyka_24.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="mini">
-          <h1 class="md_d t_color_sun">Комплексный обед</h1>
+          <h1 class="md_d">Комплексный обед</h1>
           <hr class="mini">
           <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/line_sq_small.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
           <hr class="mini">
-          <h3 class="rg_tx t_color_sun" style="margin-bottom:1rem;">Мы предлагаем полноценный горячий обед, состоящий из<br>
+          <h3 class="rg_tx" style="margin-bottom:1rem;">Мы предлагаем полноценный горячий обед, состоящий из<br>
             свежеприготовленных блюд.</h3>
           <h3 class="rg_tx t_color_sun">Готовим с душой, кормим досыта!</h3>
           <hr class="block">
@@ -499,27 +519,56 @@
       <div class="row">
         <div class="col-6 col-12-small">
           <div class="image fit rounded"><img src="imgs/danyka_lunch_pres.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="block1">
+          <hr class="block1 offdesk_all">
         </div>
-        <div class="col-6 col-12-small align-left">
-          <div class="image fit"><img src="imgs/danyka_menu_lunch.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <!-- <h2 class="special md_tx t_color_sun">Суп дня</h2>
-          <h2 class="special md_tx t_color_sun" style="margin-bottom:0.25rem;">Горячее на выбор</h2>
-          <p class="rg_tx t_color_sun">или Мини Шавервма</p>
+        <div class="col-6 col-12-small align-left" style="background-image:url(imgs/danyka_menu_lunch.svg); background-repeat:no-repeat; background-position:bottom right;">
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h2 class="special_one md_tx">Суп дня</h2>
+            </li>
+          </ul>
           <hr class="mini">
-          <h2 class="special md_tx t_color_sun">Салат</h2>
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h2 class="special_one md_tx">Горячее на выбор</h2>
+            </li>
+          </ul>
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" style="opacity:0;" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h4 class="special_one md_tx">или мини шаверма</h4>
+            </li>
+          </ul>
           <hr class="mini">
-          <h2 class="special md_tx t_color_sun">Чай<span class="rg_tx" style="margin:0 0.15rem;">/</span>компот</h2>
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h2 class="special_one md_tx">Салат</h2>
+            </li>
+          </ul>
           <hr class="mini">
-          <h2 class="special md_tx t_color_sun">Хлеб</h2>
-          <hr class="lineer">
-          <h1 class="md_tx t_color_blue">&#8211;350<span class="rg_tx" style="margin:0 0.15rem;">₽</span></h1> -->
-          <hr class="block1">
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h2 class="special_one md_tx">Чай<span class="rg_tx" style="margin:0 0.15rem;">/</span>компот</h2>
+            </li>
+          </ul>
+          <hr class="mini">
+          <ul class="text_icon">
+            <li class="a_left"><img class="l_icon" src="imgs/icons/icon_point_romb_sun.svg" onContextMenu="return false;" alt="" /></li>
+            <li>
+              <h2 class="special_one md_tx">Хлеб</h2>
+            </li>
+          </ul>
+          <hr class="lineer" style="width:40%; border-bottom-color:var(--primary-blue);">
+          <h1 class="md_tx t_color_blue">&#8211;350<span class="rg_tx" style="margin:0 0.15rem;">₽</span></h1>
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-12-small">
-          <hr class="block1">
+          <hr class="block2">
         </div>
       </div>
     </div>
@@ -539,8 +588,8 @@
             <hr class="mini">
             <div><img src="imgs/icons/line_sq_small_hr.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
             <hr class="mini">
-            <h4 class="special md_tx">С момента своего основания мы чтим кулинарную культуру и предлагаем высококачественные свежие блюда восточной кухни и яркие гастрономические впечатления.</h4>
-          <hr class="mini">
+            <h4 class="special md_tx">Мы чтим кулинарную культуру и предлагаем высококачественные свежие блюда восточной кухни и яркие гастрономические впечатления.</h4>
+            <hr class="mini">
             <h4 class="special md_tx">Фалафель &#8212; одно из наших особых блюд. Мы используем только самые свежие ингредиенты и предлагаем нашу оригинальную интерпретацию рецепта классического фалафеля, оставаясь при этом верными аутентичному вкусу.</h4>
           </div>
         </div>
@@ -637,8 +686,8 @@
         <div class="col-12 col-12-small">
           <h2 class="special md_d">Наши ценности</h2>
           <hr class="mini">
-          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/line_sq_small.svg" style="background-color:var(--primary-cavolo);" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-          <hr class="mini">
+          <div class="image illu_mandog"><img class="illu_mandog" src="imgs/icons/danyka_features_glory.svg" style="background-color:var(--primary-cavolo);" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+          <hr class="block1">
           <div class="marquee-wrapper">
             <div class="marquee-track"> 
               <!-- MAIN -->
@@ -734,7 +783,7 @@
       </div>
       <div class="row">
         <div class="col-12 col-12-small">
-          <hr class="block1">
+          <hr class="block2">
         </div>
       </div>
     </div>
