@@ -641,6 +641,7 @@ input[type="submit"], input[type="reset"], input[type="button"], button, .button
 	-webkit-transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, color 0.3s ease-in-out border-radius 0.3s ease;
 	-ms-transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, color 0.3s ease-in-out border-radius 0.3s ease;
 	transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, color 0.2s ease-in-out, border-radius 0.3s ease;
+	position: relative;
 	cursor: pointer;
 	display: inline-block;
 	border: none;
@@ -657,13 +658,13 @@ button.large, .button.large {
 	justify-content: center;
 	width: auto;
 	border-radius: 1.35rem;
-	padding: 0 1.6rem;
+	padding: 0;
 	text-align: center;
 }
 button.large:hover, .button.large:hover {
 	border-radius: 2.25rem;
 }
-button.medium, .button.medium {
+button.medium_top, .button.medium_top {
 	font-size: 1.15rem;
 	line-height: 2.8;
 	width: auto;
@@ -674,11 +675,8 @@ button.medium, .button.medium {
 	text-align: center;
 	border-radius: 0;
 }
-button.medium:hover, .button.medium:hover {
+button.medium_top:hover, .button.medium_top:hover {
 	border-radius: 1.75rem;
-}
-button.medium.dropmenu, .button.medium.dropmenu {
-	padding: 0 2.75rem 0 1.25rem;
 }
 button.small, .button.small {
 	font-size: 0.85rem;
@@ -712,21 +710,6 @@ button.sun_shadow:active, .button.sun_shadow:active {
 	background-color: var(--primary-sun);
 	box-shadow: inset 0 0 0 2px var(--primary-sun);
 	color: var(--primary-beetroot) !important;
-}
- @media screen and (max-width: 1024px) {
-button.large, .button.large, .button.large_a_red, .button.large_a_npurple {
-	font-size: 1.45rem;
-	line-height: 3.25;
-	padding: 0 1.3rem;
-	border-radius: 1.5rem;
-}
-button.large_a, .button.large_a, .button.large_a_red, .button.large_a_npurple {
-	width: 100%;
-}
-button.small, .button.small {
-	font-size: 0.8rem;
-	padding: 0 1.2rem;
-}
 }
 /* Image */
 
@@ -1764,9 +1747,6 @@ body.is-preload .banner.onload-image-fade-in .image img {
 }
 #wrapper > .invert .hover_underline_off::after {
 	background-color: var(--primary-sun);
-}
-#wrapper > .invert hr, #wrapper > .invert hr.lineer_small, #wrapper > .invert hr.lineer_zero {
-	border-color: rgba(255, 255, 255, .5);
 }
 #wrapper > .invert input[type="text"], #wrapper > .invert input[type="password"], #wrapper > .invert input[type="email"], #wrapper > .invert input[type="tel"], #wrapper > .invert input[type="search"], #wrapper > .invert input[type="url"], #wrapper > .invert select, #wrapper > .invert textarea {
 	border: none;
