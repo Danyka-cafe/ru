@@ -206,7 +206,7 @@
 	color: var(--primary-sun);
 }
 </style>
-</head><body class="is-preload">
+</head><body class="">
 <div id="wrapper"> 
   
   <!-- OFFER -->
@@ -295,7 +295,7 @@
   
   <!-- BANNER -->
   
-  <section class="banner style5 invert align-center orient-center content-align-center image-position-center onload-content-fade-right">
+  <section class="banner style5 invert align-center orient-center content-align-center image-position-center">
     <div class="content">
       <div class="row">
         <div id="hideitlow" class="col-12 off-12-small">
@@ -333,8 +333,9 @@
       <div style="position:absolute; bottom:0; left:50%; transform: translate(-50%,-50%);"><a class="smooth-scroll" href="#aboutus"><img style="width:4rem;" src="imgs/icons/icon_arrow_maxi_down.svg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></a></div>
     </div>
     <div class="image">
-      <div class="hero-video img-mobile"><img class="hero-video img-mobile" src="videos/danyka_banner_shawarma_mob.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
-      <div class="hero-video img-desktop"><img class="hero-video img-desktop" src="videos/danyka_banner_shawarma.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /></div>
+      <picture class="hero-picture">
+        <source media="(max-width: 768px)" srcset="videos/danyka_banner_shawarma_mob.jpg">
+        <img class="hero-video" src="videos/danyka_banner_shawarma.jpg" onContextMenu="return false;" alt="Кафе-бистро Данька" /> </picture>
     </div>
   </section>
   
@@ -353,7 +354,8 @@
           <hr class="mini">
           <h3 class="md_d">О нас</h3>
           <hr class="block">
-          <h1 class="md_d t_color_red">Данька &#8212; это кафе быстрого питания, расположенное<br>в ТРК Норд.</h1>
+          <h1 class="md_d t_color_red">Данька &#8212; это кафе быстрого питания, расположенное<br>
+            в ТРК Норд.</h1>
           <hr class="mini">
         </div>
       </div>
@@ -576,7 +578,7 @@
   
   <!-- FALAFEL -->
   
-  <section class="banner style5 invert align-center orient-center content-align-center image-position-center onscroll-content-fade-up">
+  <section class="banner style5 invert align-center orient-center content-align-center image-position-center">
     <div class="content medium">
       <div style="position:absolute; width:100%; top:50%; left:50%; transform: translate(-50%,-50%);">
         <div class="row">
