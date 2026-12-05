@@ -311,6 +311,7 @@
             <li><a href="#pastery" class="hover_underline smooth-scroll">Выпечка</a></li>
           </ul>
           <ul class="topmenu_right md_d">
+            <li><a href="#features" class="hover_underline smooth-scroll">Наши ценности</a></li>
             <li><a href="#" target="new" name="VK"><img src="imgs/icons/vk_icon_b.svg" onContextMenu="return false;" alt="Кафе-бистро Данька | VK" /></a></li>
             <li><a href="#" target="new" name="Telegram"><img src="imgs/icons/teleg_icon_b.svg" onContextMenu="return false;" alt="Кафе-бистро Данька | Telegram" /></a></li>
             <li><a href="#contact" class="button medium_b sun_shadow smooth-scroll">Как нас найти</a></li>
@@ -674,7 +675,7 @@
   
   <!-- FEATURES -->
   
-  <section class="banner style2 invert color_cavolo align-center" style="background-image:url(imgs/danyka_features_bg_pattern.svg); background-repeat:no-repeat; background-size:cover; background-position: center center;">
+  <section id="features" class="banner style2 invert color_cavolo align-center" style="background-image:url(imgs/danyka_features_bg_pattern.svg); background-repeat:no-repeat; background-size:cover; background-position: center center;">
     <div class="content">
       <div class="row">
         <div class="col-12 col-12-small">
@@ -1203,6 +1204,76 @@ updateOffer();
       }
     });
   });
+</script>
+<script>
+  (function () {
+    const track = document.querySelector('.marquee-track');
+    if (!track) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let currentOffset = 0;
+    let halfWidth = 0;
+    let resumeTimer = null;
+
+    function getCurrentTranslateX() {
+      const style = window.getComputedStyle(track);
+      const matrix = new DOMMatrixReadOnly(style.transform);
+      return matrix.m41;
+    }
+
+    function normalizeOffset(val) {
+      halfWidth = track.scrollWidth / 2;
+      if (!halfWidth) return val;
+      // Зацикливаем смещение в пределах [-halfWidth, 0]
+      while (val > 0) val -= halfWidth;
+      while (val < -halfWidth) val += halfWidth;
+      return val;
+    }
+
+    track.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      clearTimeout(resumeTimer);
+
+      isDragging = true;
+      startX = e.touches[0].clientX;
+
+      // Фиксируем текущую визуальную позицию и ставим автопрокрутку на паузу
+      currentOffset = normalizeOffset(getCurrentTranslateX());
+      track.classList.add('is-paused');
+      track.style.animation = 'none';
+      track.style.transform = `translate3d(${currentOffset}px, 0, 0)`;
+    }, { passive: true });
+
+    track.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const nextOffset = normalizeOffset(currentOffset + dx);
+      track.style.transform = `translate3d(${nextOffset}px, 0, 0)`;
+    }, { passive: true });
+
+    function finishTouch(e) {
+      if (!isDragging) return;
+      isDragging = false;
+
+      const touch = e.changedTouches && e.changedTouches[0];
+      const dx = touch ? touch.clientX - startX : 0;
+      currentOffset = normalizeOffset(currentOffset + dx);
+
+      // Задаем новую точку старта для бесконечной анимации
+      track.style.setProperty('--manual-offset', `${currentOffset}px`);
+      track.style.transform = '';
+      track.style.animation = '';
+
+      // Возобновляем автопрокрутку через небольшую паузу (например, 1.5 сек)
+      resumeTimer = setTimeout(() => {
+        track.classList.remove('is-paused');
+      }, 1500);
+    }
+
+    track.addEventListener('touchend', finishTouch);
+    track.addEventListener('touchcancel', finishTouch);
+  })();
 </script>
 </body>
 </html>
