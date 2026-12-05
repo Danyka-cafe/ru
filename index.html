@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/css/text_toggle.css" />
 <link rel="stylesheet" href="assets/css/color.css" />
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/navbar.js" defer></script>
 <script src="assets/js/offer.js" defer></script>
 <script src="assets/js/gallery.js" defer></script>
 <script src="assets/js/marquee.js" defer></script>
@@ -967,15 +968,15 @@
 
 <!-- Scripts --> 
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script> 
-<script src="assets/js/jquery.min.js"></script> 
-<script src="assets/js/jquery.scrolly.min.js"></script> 
-<script src="assets/js/browser.min.js"></script> 
-<script src="assets/js/breakpoints.min.js"></script> 
-<script src="assets/js/util.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js" integrity="sha256-huW7yWl7tNfP7lGk46XE+Sp0nCotjzYodhVKlwaNeco=" crossorigin="anonymous"></script> 
-<script>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> 
+<script type="text/javascript" src="https://code.jquery.com/jquery-2.1.4.min.js"></script> 
+<script type="text/javascript" src="assets/js/jquery.min.js"></script> 
+<script type="text/javascript" src="assets/js/jquery.scrolly.min.js"></script> 
+<script type="text/javascript" src="assets/js/browser.min.js"></script> 
+<script type="text/javascript" src="assets/js/breakpoints.min.js"></script> 
+<script type="text/javascript" src="assets/js/util.js"></script> 
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js" integrity="sha256-huW7yWl7tNfP7lGk46XE+Sp0nCotjzYodhVKlwaNeco=" crossorigin="anonymous"></script> 
+<script type="text/javascript">
 SmoothScroll({
     animationTime    : 1000,
     stepSize         : 75,
@@ -992,49 +993,16 @@ SmoothScroll({
 
     touchpadSupport   : true,
 })
-</script> 
+</script>
 <script>
-var prevScrollpos = window.pageYOffset;
-window.onscroll = function() {
-var currentScrollPos = window.pageYOffset;
-  if (prevScrollpos > currentScrollPos) {
-    document.getElementById("navbar").style.top = "0";
-  } else {
-    document.getElementById("navbar").style.top = "-120px";
-  }
-  prevScrollpos = currentScrollPos;
-}
-</script> 
-<script>
-$(function() {
-    var header = $("#navbar");
-  
-    $(window).scroll(function() {    
-        var scroll = $(window).scrollTop();
-        if (scroll >= 120) {
-            header.addClass("scrolled");
-        } else {
-            header.removeClass("scrolled");
-        }
-    });
-  
-});
-</script> 
-<script>
-    let lastScrollTop = 0;
-    const logo = document.getElementById('animated-logo');
-
-    window.addEventListener('scroll', function() {
-      let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-      if (currentScroll > lastScrollTop) {
-        logo.classList.add('scroll-down');
-      } else {
-        logo.classList.remove('scroll-down');
+  document.querySelectorAll('.wrapper_menu a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      const checkbox = document.getElementById('active');
+      if (checkbox) {
+        checkbox.checked = false;
       }
-
-      lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
-    }, false);
+    });
+  });
 </script>
 </body>
 </html>
