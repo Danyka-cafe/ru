@@ -34,6 +34,7 @@ ul.topmenu {
 	z-index: 3;
 }
 ul.topmenu_right {
+	font-size: 1.35rem;
 	position: relative;
 	list-style: none;
 	padding: 0;
@@ -42,7 +43,7 @@ ul.topmenu_right {
 }
 ul.topmenu_right img {
 	width: 3rem;
-	vertical-align: -1.15em;
+	vertical-align: -0.75em;
 }
 ul.topmenu li {
 	display: inline-block;
@@ -260,7 +261,7 @@ ul.bottommenu_hor li {
 }
 .goup {
 	width: 3rem;
-	bottom: 1rem;
+	bottom: 0.75rem;
 }
 .offmobtext {
 	display: none;

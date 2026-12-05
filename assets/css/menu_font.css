@@ -1,0 +1,103 @@
+.menu {
+ --fs: clamp(12px, 2.2vw, 32px); /* плавный размер шрифта от мобильного к десктопу */
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: var(--fs);
+	line-height: 1.25;
+}
+.menu__item {
+	display: flex;
+	align-items: baseline; /* выравнивание по базовой линии шрифта */
+	gap: 0.35em;
+	margin-bottom: 0.25em;
+}
+.menu__title {
+	font-size: 3.25rem;
+	color: var(--primary-beetroot-text);
+	text-align: left;
+	flex: 0 0 auto; /* не даёт названиям сжиматься раньше точек, но позволяет переносить длинные при необходимости */
+	white-space: nowrap; /* название всегда в одну строку */
+}
+.menu__title_special {
+	background-image: url(../../imgs/danyka_menu_shawarma_bbq.svg);
+	background-repeat: no-repeat;
+	background-position: bottom left;
+	background-size: contain;
+	font-size: 3.5rem;
+	color: var(--primary-beetroot-text);
+	letter-spacing: -0.075em;
+	text-align: left;
+	padding: 0 0 1rem 0;
+	flex: 0 0 auto; /* не даёт названиям сжиматься раньше точек, но позволяет переносить длинные при необходимости */
+	white-space: nowrap; /* название всегда в одну строку */
+}
+.menu__vol {
+	position: relative;
+	font-size: 2.25rem;
+	text-decoration: underline overline;
+	text-underline-offset: 0.14em;
+	text-decoration-thickness: 0.1em;
+	bottom: 0.25rem;
+}
+.menu__vol_oz {
+	position: relative;
+	font-size: 2.25rem;
+	text-decoration: underline;
+	text-underline-offset: 0.14em;
+	text-decoration-thickness: 0.2em;
+	bottom: 0.75rem;
+}
+.menu__dots {
+	flex: 1 1 auto;
+	min-width: 0; /* критично: снимает авто-ширину длинной строки точек */
+	overflow: hidden;
+	white-space: nowrap;
+	color: var(--primary-beetroot-text);
+	letter-spacing: 0.25em;
+	user-select: none;
+}
+.menu__price {
+	font-size: 3.25rem;
+	flex: 0 0 auto;
+	min-width: 3ch; /* ширина под 3 цифры (например, "180") */
+	text-align: left; /* цифры выровнены по левому краю внутри своей колонки */
+	color: var(--primary-brown);
+	font-variant-numeric: tabular-nums; /* одинаковая ширина цифр, чтобы колонка не "плясала" */
+}
+.menu__price.t_color_red {
+	color: var(--primary-red);
+}
+.menu__price.t_color_orange {
+	color: var(--primary-orange);
+}
+.menu__price.t_color_beetroot_text {
+	color: var(--primary-beetroot-text);
+}
+
+/* Если нужен жёсткий переход размеров для мобильной и десктопной версий вместо clamp */
+@media screen and (max-width: 768px) {
+.menu__title, .menu__price {
+	font-size: 2.5rem;
+}
+.menu__title_special {
+	font-size: 2.75rem;
+}
+.menu__vol {
+	font-size: 1.5rem;
+	bottom: 0.15rem;
+}
+.menu__vol_oz {
+	font-size: 1.5rem;
+	text-decoration-thickness: 0.1em;
+	bottom: 0.4rem;
+}
+}
+@media screen and (max-width: 736px) {
+.menu__title, .menu__price {
+	font-size: 2rem;
+}
+.menu__title_special {
+	font-size: 2.35rem;
+}
+}
