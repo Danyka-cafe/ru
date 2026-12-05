@@ -45,7 +45,7 @@
 	font-size: 2.25rem;
 	text-decoration: underline;
 	text-underline-offset: 0.14em;
-	text-decoration-thickness: 0.2em;
+	text-decoration-thickness: 0.13em;
 	bottom: 0.75rem;
 }
 .menu__dots {
@@ -65,17 +65,52 @@
 	color: var(--primary-brown);
 	font-variant-numeric: tabular-nums; /* одинаковая ширина цифр, чтобы колонка не "плясала" */
 }
-.menu__price.t_color_red {
+.menu__price.t_color_shawarma {
 	color: var(--primary-red);
 }
-.menu__price.t_color_orange {
+.menu__price.t_color_falafel {
 	color: var(--primary-orange);
+}
+.menu__price.t_color_drinks {
+	color: var(--primary-brown);
 }
 .menu__price.t_color_beetroot_text {
 	color: var(--primary-beetroot-text);
 }
+.menu_icon img {
+	width: 1.8rem;
+	margin-bottom: -0.15rem;
+}
 
-/* Если нужен жёсткий переход размеров для мобильной и десктопной версий вместо clamp */
+@media screen and (max-width: 1366px) {
+.menu__title, .menu__price {
+	font-size: 2.75rem;
+}
+.menu__title_special {
+	font-size: 3rem;
+}
+.menu__vol_oz {
+	font-size: 1.5rem;
+	text-decoration-thickness: 0.15em;
+	bottom: 0.4rem;
+}
+.menu_icon img {
+	width: 1.5rem;
+	margin-bottom: -0.15rem;
+}
+}
+@media screen and (max-width: 1024px) {
+.menu__title, .menu__price {
+	font-size: 2rem;
+}
+.menu__title_special {
+	font-size: 2.35rem;
+}
+.menu_icon img {
+	width: 1.1rem;
+	margin-bottom: -0.15rem;
+}
+}
 @media screen and (max-width: 768px) {
 .menu__title, .menu__price {
 	font-size: 2.5rem;
@@ -99,5 +134,9 @@
 }
 .menu__title_special {
 	font-size: 2.35rem;
+}
+.menu_icon img {
+	width: 1.1rem;
+	margin-bottom: -0.15rem;
 }
 }
