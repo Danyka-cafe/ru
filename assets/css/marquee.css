@@ -1,4 +1,6 @@
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -14,10 +16,15 @@
 }
 
 .marquee-track {
+  --manual-offset: 0px;
   display: flex;
   width: max-content;
-  /* Скорость регулируется временем (35s — медленно) */
+  touch-action: pan-y;
   animation: marquee-scroll 25s linear infinite;
+}
+
+.marquee-track.is-paused {
+  animation-play-state: paused;
 }
 
 .feat-item {
@@ -51,10 +58,10 @@
 .block_feat_06 {
   background-color: var(--primary-cavolo);
   /* Переход задаем в базовом состоянии — работает и туда, и обратно */
-  -moz-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
-  -webkit-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
-  -ms-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
-  transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out;
+  -moz-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+  -webkit-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+  -ms-transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+  transition: transform 0.2s ease-in-out, background-color 0.1s ease-in-out, color 0.1s ease-in-out;
 }
 
 .block_feat_01 { transform: rotate(3deg); }
@@ -116,7 +123,14 @@
   }
 
   /* Остановка на мобильных при нажатии и удержании пальца */
-  .marquee-wrapper:active .marquee-track {
-    animation-play-state: paused;
+  
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(var(--manual-offset), 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--manual-offset) - 50%), 0, 0);
   }
 }
