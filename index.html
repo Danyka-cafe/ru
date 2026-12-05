@@ -1225,7 +1225,6 @@ updateOffer();
     function normalizeOffset(val) {
       halfWidth = track.scrollWidth / 2;
       if (!halfWidth) return val;
-      // Зацикливаем смещение в пределах [-halfWidth, 0]
       while (val > 0) val -= halfWidth;
       while (val < -halfWidth) val += halfWidth;
       return val;
@@ -1238,7 +1237,6 @@ updateOffer();
       isDragging = true;
       startX = e.touches[0].clientX;
 
-      // Фиксируем текущую визуальную позицию и ставим автопрокрутку на паузу
       currentOffset = normalizeOffset(getCurrentTranslateX());
       track.classList.add('is-paused');
       track.style.animation = 'none';
@@ -1260,15 +1258,13 @@ updateOffer();
       const dx = touch ? touch.clientX - startX : 0;
       currentOffset = normalizeOffset(currentOffset + dx);
 
-      // Задаем новую точку старта для бесконечной анимации
       track.style.setProperty('--manual-offset', `${currentOffset}px`);
       track.style.transform = '';
       track.style.animation = '';
 
-      // Возобновляем автопрокрутку через небольшую паузу (например, 1.5 сек)
       resumeTimer = setTimeout(() => {
         track.classList.remove('is-paused');
-      }, 1500);
+      }, 500);
     }
 
     track.addEventListener('touchend', finishTouch);
