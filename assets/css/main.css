@@ -664,7 +664,7 @@ button.large, .button.large {
 button.large:hover, .button.large:hover {
 	border-radius: 2.25rem;
 }
-button.medium_top, .button.medium_top {
+button.medium_b, .button.medium_b {
 	font-size: 1.15rem;
 	line-height: 2.8;
 	width: auto;
@@ -675,7 +675,7 @@ button.medium_top, .button.medium_top {
 	text-align: center;
 	border-radius: 0;
 }
-button.medium_top:hover, .button.medium_top:hover {
+button.medium_b:hover, .button.medium_b:hover {
 	border-radius: 1.75rem;
 }
 button.small, .button.small {
