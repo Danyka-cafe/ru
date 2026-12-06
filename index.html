@@ -947,43 +947,44 @@
           <ul class="bottommenu">
             <li class="title md_d" style="margin-bottom:-1rem;">Связаться с нами</li>
           </ul>
-          <form method="" action="#">
-            <div class="fields rg_tx">
-              <div class="field half">
-                <label for="name" style="margin-bottom:1rem">Имя*</label>
-                <input type="text" name="name" id="name" value="" />
-              </div>
-              <div class="field half rg_tx">
-                <label for="email" style="margin-bottom:1rem">Email*</label>
-                <input type="email" name="email" id="email" value="" />
-              </div>
-              <div class="field rg_tx">
-                <label for="message" style="margin-bottom:1rem;">Сообщение</label>
-                <textarea name="message" id="message" style="padding:1rem;" rows="6"></textarea>
-              </div>
-            </div>
-            
-            <div style="margin-bottom:1rem;">
-  <input type="checkbox" class="form-check" id="copy" name="copy" />
-  <label for="copy" class="form-check-label">
-    <span class="form-check-text">Я даю согласие обработку своих персональных данных</span>
-  </label>
-</div>
-<div>
-  <input type="checkbox" class="form-check" id="human" name="human" checked />
-  <label for="human" class="form-check-label">
-    <span class="form-check-text">Я согласен на публикацию отзывов</span>
-  </label>
-</div>
-            
-            
-            <hr>
-            <ul class="special">
-              <li class="block" style="width:100svh;">
-                <input class="button medium_b sun_shadow md_tx" type="submit" name="submit" id="submit" value="Отправить" />
-              </li>
-            </ul>
-          </form>
+          <form id="contact-form" method="post" action="#">
+  <div class="fields rg_tx">
+    <div class="field half">
+      <label for="name" style="margin-bottom:1rem">Имя*</label>
+      <input type="text" name="name" id="name" required />
+    </div>
+    <div class="field half">
+      <label for="email" style="margin-bottom:1rem">Email*</label>
+      <input type="email" name="email" id="email" required />
+    </div>
+    <div class="field">
+      <label for="message" style="margin-bottom:1rem;">Сообщение</label>
+      <textarea name="message" id="message" style="padding:1rem;" rows="6"></textarea>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1rem;">
+    <input type="checkbox" class="form-check" id="copy" name="copy" value="Да" required />
+    <label for="copy" class="form-check-label">
+      <span class="form-check-text">Я даю согласие обработку своих персональных данных</span>
+    </label>
+  </div>
+
+  <div>
+    <input type="checkbox" class="form-check" id="human" name="human" value="Да" checked />
+    <label for="human" class="form-check-label">
+      <span class="form-check-text">Я согласен на публикацию отзывов</span>
+    </label>
+  </div>
+
+  <hr>
+
+  <ul class="special">
+    <li class="block" style="width:100%;">
+      <input class="button medium_b sun_shadow md_tx" type="submit" name="submit" id="submit" value="Отправить" />
+    </li>
+  </ul>
+</form>
         </div>
       </div>
       <div class="row">
@@ -1025,6 +1026,34 @@
 <script type="text/javascript" src="assets/js/breakpoints.min.js"></script> 
 <script type="text/javascript" src="assets/js/util.js"></script> 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js" integrity="sha256-huW7yWl7tNfP7lGk46XE+Sp0nCotjzYodhVKlwaNeco=" crossorigin="anonymous"></script> 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({ publicKey: "ВАШ_PUBLIC_KEY" });
+
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("submit");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.value = "Отправка...";
+
+    emailjs.sendForm("ВАШ_SERVICE_ID", "ВАШ_TEMPLATE_ID", this)
+      .then(function () {
+        alert("Сообщение успешно отправлено!");
+        form.reset();
+      })
+      .catch(function (error) {
+        console.error("Ошибка отправки:", error);
+        alert("Не удалось отправить сообщение. Попробуйте позже.");
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.value = "Отправить";
+      });
+  });
+</script>
 <script type="text/javascript">
 SmoothScroll({
     animationTime    : 1000,
