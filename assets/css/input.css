@@ -80,7 +80,7 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
 	width: 100%;
 }
  input[type="text"]:invalid, input[type="password"]:invalid, input[type="email"]:invalid, input[type="tel"]:invalid, input[type="search"]:invalid, input[type="url"]:invalid, select:invalid, textarea:invalid {
-	background-color: var(--primary-red);
+	background-color: var(--primary-beetroot-text);
 	color: var(--primary-sun);
  box-shadow: none;
 }
