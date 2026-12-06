@@ -249,7 +249,7 @@ ul.actions:not(.fixed) li input[type="submit"].icon:before, ul.actions:not(.fixe
 }
 /* CHECK */
 
-input[type="radio"] {
+input[type="checkbox"].form-check {
 	-moz-appearance: none;
 	-webkit-appearance: none;
 	-ms-appearance: none;
@@ -261,7 +261,8 @@ input[type="radio"] {
 	width: 1rem;
 	z-index: -1;
 }
-input[type="radio"] + label {
+
+input[type="checkbox"].form-check + label.form-check-label {
 	text-decoration: none;
 	-moz-user-select: none;
 	-webkit-user-select: none;
@@ -275,8 +276,10 @@ input[type="radio"] + label {
 	padding-right: 0.75rem;
 	position: relative;
 	margin-bottom: 0;
+	color: var(--primary-sun);
 }
-input[type="radio"] + label:before {
+
+input[type="checkbox"].form-check + label.form-check-label:before {
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;
 	display: inline-block;
@@ -287,26 +290,33 @@ input[type="radio"] + label:before {
 	text-transform: none !important;
 	font-family: 'Font Awesome 5 Free';
 	font-weight: 900;
-}
-input[type="radio"] + label:before {
-	border-radius: 4px;
-	border: solid 1px;
+	border: solid 1px var(--primary-sun);
+	border-radius: 100%;
 	content: '';
-	display: inline-block;
 	font-size: 3rem;
 	height: 1.65rem;
 	left: 0;
-	line-height: .5;
+	line-height: 0.5;
 	position: absolute;
 	text-align: center;
 	top: 0;
 	width: 1.65rem;
 }
-input[type="radio"]:checked + label:before {
+
+input[type="checkbox"].form-check:checked + label.form-check-label:before {
 	content: '∙';
+	background-color: var(--primary-beetroot);
+	border-color: var(--primary-sun);
+	color: var(--primary-sun);
 }
-input[type="radio"] + label:before {
-	border-radius: 100%;
+
+input[type="checkbox"].form-check:focus + label.form-check-label:before {
+	border-color: var(--primary-sun);
+}
+
+.form-check-text {
+	display: inline-block;
+	padding-top: 0.5rem;
 }
 
 	::-webkit-input-placeholder {
