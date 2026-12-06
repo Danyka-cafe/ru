@@ -68,7 +68,8 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
 	-webkit-appearance: none;
 	-ms-appearance: none;
 	appearance: none;
-	background-color: transparent;
+	background-color: var(--primary-beetroot);
+	color: var(--primary-sun) !important;
 	border-radius: 0.35rem;
 	border: none;
 	color: inherit;
@@ -79,6 +80,8 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
 	width: 100%;
 }
  input[type="text"]:invalid, input[type="password"]:invalid, input[type="email"]:invalid, input[type="tel"]:invalid, input[type="search"]:invalid, input[type="url"]:invalid, select:invalid, textarea:invalid {
+	background-color: var(--primary-red);
+	color: var(--primary-sun);
  box-shadow: none;
 }
 select {
@@ -114,7 +117,7 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
  opacity: 1.0;
 }
 label {
-	color: var(--primary-beetroot);
+	color: var(--primary-beetroot-text);
 }
 input[type="text"], input[type="password"], input[type="email"], input[type="tel"], input[type="search"], input[type="url"], select, textarea {
 	background-color: var(--primary-beetroot-text);
@@ -122,7 +125,7 @@ input[type="text"], input[type="password"], input[type="email"], input[type="tel
 	border-radius: 0.35rem;
 }
 input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="search"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
-	background-color: var(--primary-red);
+	background-color: var(--primary-black-beetroot);
 	border: none;
 	box-shadow: none;
 }
@@ -135,19 +138,19 @@ select option {
 	border: none;
 }
 	::-webkit-input-placeholder {
- color: var(--primary-beetroot) !important;
+ color: var(--primary-beetroot-text) !important;
 }
 
 	:-moz-placeholder {
- color: var(--primary-beetroot) !important;
+ color: var(--primary-beetroot-text) !important;
 }
 
 	::-moz-placeholder {
- color: var(--primary-beetroot) !important;
+ color: var(--primary-beetroot-text) !important;
 }
 
 	:-ms-input-placeholder {
- color: var(--primary-beetroot) !important;
+ color: var(--primary-beetroot-text) !important;
 }
 /* Actions */
 

@@ -255,7 +255,7 @@ ul.bottommenu li.title {
 }
 ul.bottommenu_hor li {
 	display: block;
-	font-size: 1.15rem;
+	font-size: 1.35rem;
 	line-height: 1.1;
 	margin: 0 0 1rem 0;
 }
@@ -282,12 +282,13 @@ ul.topmenu_right img {
 .logotype_lockup_b {
 	width: 100%;
 }
+ul.bottommenu_hor li {
+	font-size: 1.35rem;
+}
 .offdesk_all, .off_news_desk, .off_news_desk {
 	display: block;
 }
 .offmob_text {
 	display: none;
 }
-}
- @media screen and (max-width: 395px) {
 }
